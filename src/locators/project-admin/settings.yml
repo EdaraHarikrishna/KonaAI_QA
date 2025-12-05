@@ -1,0 +1,9 @@
+# Locators for Project Admin -> Project Settings
+header: "h1:has-text('Project Settings')"
+tabs:
+  general: "#tab-general"
+  users: "#tab-users"
+  permissions: "#tab-permissions"
+settingsForm:
+  projectNameInput: "#project-name"
+  saveBtn: "#save-settings-btn"

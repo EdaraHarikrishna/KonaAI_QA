@@ -1,0 +1,8 @@
+# Locators for Client Admin -> Overview
+header: "h1:has-text('Client Admin Overview')"
+projectList:
+  container: ".project-list-container"
+  item: ".project-item"
+reports:
+  link: "a[href='/reports']"
+  generateBtn: "button:has-text('Generate Report')"

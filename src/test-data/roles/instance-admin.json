@@ -1,0 +1,10 @@
+{
+    "roleName": "Instance Admin",
+    "permissions": [
+        "ALL_ACCESS",
+        "MANAGE_CLIENTS",
+        "SYSTEM_CONFIG"
+    ],
+    "defaultView": "All Projects",
+    "canDeleteProjects": true
+}

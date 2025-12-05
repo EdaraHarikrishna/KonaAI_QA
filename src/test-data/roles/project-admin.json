@@ -1,0 +1,10 @@
+{
+    "roleName": "Project Admin",
+    "permissions": [
+        "EDIT_PROJECT_SETTINGS",
+        "MANAGE_PROJECT_USERS",
+        "PUBLISH_WORKFLOW"
+    ],
+    "defaultView": "Project Summary",
+    "approvalRequired": false
+}

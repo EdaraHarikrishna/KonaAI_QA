@@ -1,0 +1,11 @@
+{
+    "roleName": "L2 Investigator",
+    "permissions": [
+        "VIEW_ALL_ALERTS",
+        "ESCALATE_CASE",
+        "CLOSE_CASE",
+        "ADD_NOTES"
+    ],
+    "defaultView": "Case Investigation",
+    "escalationLevel": 2
+}

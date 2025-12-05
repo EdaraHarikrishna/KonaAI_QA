@@ -1,0 +1,14 @@
+{
+    "roleName": "Data Manager",
+    "permissions": [
+        "IMPORT_DATA",
+        "VALIDATE_DATA",
+        "MAPPING_CONFIG"
+    ],
+    "defaultView": "Data Import",
+    "supportedFileTypes": [
+        ".csv",
+        ".xlsx",
+        ".json"
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "roleName": "Client Admin",
+    "permissions": [
+        "VIEW_REPORTS",
+        "MANAGE_PROJECTS",
+        "VIEW_BILLING"
+    ],
+    "defaultView": "Overview",
+    "reportingEnabled": true
+}

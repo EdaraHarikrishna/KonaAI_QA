@@ -1,0 +1,10 @@
+# Locators for L2 Investigator -> Case View
+header: "h1:has-text('Case Investigation')"
+caseDetails:
+  id: ".case-id"
+  severity: ".case-severity"
+  assignee: ".case-assignee"
+actions:
+  escalateBtn: "#escalate-btn"
+  closeBtn: "#close-case-btn"
+  addNoteBtn: "#add-note-btn"

@@ -1,0 +1,9 @@
+# Locators for Data Manager -> Data Import
+header: "h1:has-text('Data Import')"
+uploadSection:
+  dropZone: ".file-drop-zone"
+  selectFileBtn: "#select-file-btn"
+importTable:
+  row: ".import-job-row"
+  status: ".job-status"
+  actions: ".job-actions"

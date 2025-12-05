@@ -1,0 +1,9 @@
+{
+    "roleName": "L1 Investigator",
+    "permissions": [
+        "VIEW_ASSIGNED_ALERTS",
+        "FLAG_FALSE_POSITIVE"
+    ],
+    "defaultView": "My Alerts",
+    "queueLimit": 100
+}

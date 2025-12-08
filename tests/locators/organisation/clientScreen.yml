@@ -1,0 +1,73 @@
+navigation:
+  organisationMenu: //span[normalize-space()='Organisation']
+  clientsMenu: //span[normalize-space()='Clients']
+  breadcrumb: //div[contains(@class, 'breadcrumb')]
+
+grid:
+  clientRow: //tr[contains(@class, 'client-row')]
+  clientNameLink: //a[contains(@class, 'client-name')]
+  searchBox: //input[@placeholder='Search clients' or @type='search']
+  newClientBtn: //button[contains(normalize-space(),'Create Client') or contains(text(), 'New Client')]
+  viewToggle: //button[contains(@class, 'view-toggle')]
+  
+  filters:
+    trigger: //button[contains(@class, 'filter-button')]
+    status: //div[contains(@class, 'filter-section')][.//span[text()='Status']]//input
+    modules: //div[contains(@class, 'filter-section')][.//span[text()='Modules']]//input
+    onboarding: //div[contains(@class, 'filter-section')][.//span[text()='Onboarding']]//input
+    apply: //button[contains(text(), 'Apply')]
+    reset: //button[contains(text(), 'Reset') or contains(text(), 'Clear Filters')]
+
+  columns:
+    name: .col-name
+    domain: .col-domain
+    status: .col-status
+    statusBadge: .col-status .badge
+    modules: .col-modules .badge
+    projectCount: .col-projects
+    userCount: .col-users
+    lastUpdated: .col-last-updated
+
+  pagination:
+    next: //button[contains(@class, 'pagination-next')]
+    prev: //button[contains(@class, 'pagination-prev')]
+    info: //span[contains(@class, 'pagination-info')]
+  
+  headers: //thead/tr/th
+
+workspace:
+  headerTitle: //h1[contains(@class, 'workspace-title')]
+  leftNav: //div[contains(@class, 'sidebar-nav')]
+  mainPanel: //div[contains(@class, 'main-content')]
+  activeTab: //div[contains(@class, 'sidebar-item') and contains(@class, 'active')]
+
+tabs:
+  summary: //span[normalize-space()='Summary']
+  clientDetails: //span[normalize-space()='Client Details']
+  licenseBilling: //span[normalize-space()='License & Billing']
+  metadata: //span[normalize-space()='Metadata']
+  configuration: //span[normalize-space()='Configuration']
+  users: //span[normalize-space()='Users']
+  roles: //span[normalize-space()='Roles']
+
+configTabs:
+  dataConnections: //div[@class='tab-list']//span[text()='Data Connections']
+  sso: //div[@class='tab-list']//span[text()='SSO']
+  smtp: //div[@class='tab-list']//span[text()='SMTP']
+  apiTokens: //div[@class='tab-list']//span[text()='API Tokens']
+  ocr: //div[@class='tab-list']//span[text()='OCR']
+  ai: //div[@class='tab-list']//span[text()='AI']
+  translations: //div[@class='tab-list']//span[text()='Translations']
+
+sections:
+  summaryContent: //div[@id='summary-content']
+  clientDetailsContent: //div[@id='client-details-content']
+  licenseContent: //div[@id='license-content']
+  metadataContent: //div[@id='metadata-content']
+  usersList: //div[@id='users-list']
+  rolesList: //div[@id='roles-list']
+
+messages:
+  accessDenied: //div[contains(text(), 'Access Denied')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  successToast: //div[contains(@class, 'toast-success')]

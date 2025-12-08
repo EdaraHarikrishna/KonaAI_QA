@@ -1,118 +1,55 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as path from 'path';
-import { TestOptions } from './src/core/fixtures'; // We might need to export this type
+import dotenv from 'dotenv';
+import { WaitTime } from './tests/utils/waitTime.util';
 
-/**
- * Playwright Configuration for Enterprise Automation Framework
- * Supports role-based execution via Projects.
- */
+dotenv.config();
 
-// Define the roles directory for easy reference
-const ROLES_DIR = path.join(__dirname, 'src/tests/roles');
-
-export default defineConfig<TestOptions>({
-  testDir: './src/tests',
-  /* Maximum time one test can run for. */
-  timeout: 60_000,
+export default defineConfig({
+  globalSetup: require.resolve('./tests/global-setup'),
+  testDir: './tests/specs',
+  timeout: WaitTime.testTimeout,
   expect: {
-    /**
-     * Maximum time expect() should wait for the condition to be met.
-     * For example in `await expect(locator).toHaveText();`
-     */
-    timeout: 10_000,
+    timeout: WaitTime.apiResponse,
   },
-  /* Run tests in files in parallel */
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 4 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  
+  // Retry Configuration for Self-Healing
+  // - First run: All tests execute
+  // - If test fails: Self-healing activates, YAML updates, test retries ONCE
+  // - If still fails: Test marked as failed
+  retries: process.env.CI ? 2 : 1,  // 1 retry for self-healing
+  
+  // Workers Configuration
+  // CI: 1 worker (for stability)
+  // Local: 6 workers (for parallel execution as requested)
+  workers: 6,
   reporter: [
-    ['html'],
+    ['html', { outputFolder: 'tests/reports', open: 'never' }],
+    ['json', { outputFile: 'tests/reports/summary.json' }],
     ['list']
   ],
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: process.env.BASE_URL || 'https://konaai-dev.mykonaai.com',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-
-    /* Capture screenshot on failure */
     screenshot: 'only-on-failure',
-
-    /* Retain video on failure */
     video: 'retain-on-failure',
+    viewport: null,
+    launchOptions: {
+      headless: false,
+      slowMo: WaitTime.interaction,
+      args: ['--start-maximized']
+    }
   },
-
-  /* Configure projects for major user roles */
   projects: [
-    // --- Role: Instance Admin ---
     {
-      name: 'Instance Admin',
-      testMatch: '**/roles/instance-admin/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'instance-admin',
-      },
-    },
-    // --- Role: Client IT ---
-    {
-      name: 'Client IT',
-      testMatch: '**/roles/client-it/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'client-it',
-      },
-    },
-    // --- Role: Client Admin ---
-    {
-      name: 'Client Admin',
-      testMatch: '**/roles/client-admin/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'client-admin',
-      },
-    },
-    // --- Role: Project Admin ---
-    {
-      name: 'Project Admin',
-      testMatch: '**/roles/project-admin/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'project-admin',
-      },
-    },
-    // --- Role: Data Manager ---
-    {
-      name: 'Data Manager',
-      testMatch: '**/roles/data-manager/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'data-manager',
-      },
-    },
-    // --- Role: L2 Investigator ---
-    {
-      name: 'L2 Investigator',
-      testMatch: '**/roles/l2-investigator/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'l2-investigator',
-      },
-    },
-    // --- Role: L1 Investigator ---
-    {
-      name: 'L1 Investigator',
-      testMatch: '**/roles/l1-investigator/**/*.spec.ts',
-      use: {
-        ...devices['Desktop Chrome'],
-        roleName: 'l1-investigator',
+      name: 'Google Chrome',
+      use: { 
+        channel: 'chrome',
+        viewport: null
       },
     },
   ],
+  outputDir: 'tests/logs/screenshots',
 });

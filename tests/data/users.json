@@ -1,0 +1,9 @@
+[
+  { "role": "Guest", "username": "kkona@konaai.com", "password": "Testing@12345" },
+  { "role": "InstanceAdmin", "username": "nsyed@konaai.com", "password": "Testing@12345" },
+  { "role": "ClientAdmin", "username": "gnunepally@konaai.com", "password": "Testing@12345" },
+  { "role": "DataManager", "username": "rk@konaai.com", "password": "Testing@12345" },
+  { "role": "L1User", "username": "bpenmetsa@konaai.com", "password": "Testing@12345" },
+  { "role": "L2User", "username": "rdudekula@konaai.com", "password": "Testing@12345" },
+  { "role": "ClientIT", "username": "lpasumarthi@konaai.com", "password": "Testing@12345" }
+]

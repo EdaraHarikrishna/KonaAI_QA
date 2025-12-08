@@ -1,0 +1,16 @@
+{
+  "validClient": {
+    "name": "Acme Corp",
+    "id": "CL-001",
+    "dbId": "1001"
+  },
+  "otherClient": {
+    "name": "Globex Inc",
+    "id": "CL-002"
+  },
+  "restrictedUser": "L1User",
+  "configurations": {
+    "ssoProvider": "Okta",
+    "smtpHost": "smtp.acme.com"
+  }
+}

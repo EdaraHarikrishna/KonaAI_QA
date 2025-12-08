@@ -4,27 +4,38 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:heal": "cross-env AUTO_HEAL=true playwright test",
+    "test:no-heal": "cross-env AUTO_HEAL=false playwright test",
     "test:instance-admin": "playwright test --project='Instance Admin'",
     "test:client-it": "playwright test --project='Client IT'",
     "test:client-admin": "playwright test --project='Client Admin'",
-    "test:all": "playwright test"
+    "test:all": "playwright test",
+    "lint": "eslint src",
+    "format": "prettier --write src"
   },
   "keywords": [],
-  "author": "",
+  "author": "Hari Krishna Edara",
   "license": "ISC",
-  "description": "",
+  "description": "Enterprise Automation",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
     "@types/js-yaml": "^4.0.9",
+    "@types/mssql": "^9.1.8",
     "@types/node": "^24.10.1",
     "@types/pg": "^8.15.6",
+    "@typescript-eslint/eslint-plugin": "^8.48.1",
+    "@typescript-eslint/parser": "^8.48.1",
     "cross-env": "^10.1.0",
     "dotenv": "^17.2.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-playwright": "^2.4.0",
+    "js-yaml": "^4.1.1",
     "pg": "^8.16.3",
+    "prettier": "^3.7.4",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "js-yaml": "^4.1.1",
+    "mssql": "^12.2.0",
     "winston": "^3.18.3"
   }
 }

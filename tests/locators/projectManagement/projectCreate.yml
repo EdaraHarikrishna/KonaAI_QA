@@ -1,0 +1,43 @@
+navigation:
+  projectsMenu: //span[normalize-space()='Projects']
+  organisationMenu: //span[normalize-space()='Organisation']
+
+buttons:
+  createProject: //button[@type='button']
+  submit: //button[normalize-space()='Create']
+  clear: //button[normalize-space()='Clear']
+  cancel: //button[normalize-space()='Cancel']
+
+popup:
+  createProjectTitle: //h2[normalize-space()='Create Project']
+
+fields:
+  projectName: //input[@id='projectName']
+  projectScope: //textarea[@id='projectScope']
+  startDate: //input[@id='startDate']
+  endDate: //input[@id='endDate']
+
+dropdowns:
+  auditResponsibility: //select[@id='auditResponsibility']
+  riskArea: //select[@id='riskArea']
+  country: //select[@id='country']
+  businessUnit: //select[@id='businessUnit']
+  businessDepartment: //select[@id='businessDepartment']
+
+modules:
+  pci: //input[@id='pci']
+  soc: //input[@id='soc']
+  tms: //input[@id='tms']
+
+messages:
+  toastSuccess: //div[contains(@class, 'toast-success')]
+  toastError: //div[contains(@class, 'toast-error')]
+  toastCloseIcon: //button[contains(@class, 'toast-close')]
+  toastText: //div[contains(@class, 'toast-message')]
+  validationError: //span[contains(@class, 'error-message') or contains(@class, 'invalid-feedback')]
+
+grid:
+  projectTile: //div[contains(@class, 'project-card')]
+  projectTitle: //h3[contains(@class, 'project-title')]
+  projectStatus: //span[contains(@class, 'status-badge')]
+  searchBox: //input[@placeholder='Search projects']

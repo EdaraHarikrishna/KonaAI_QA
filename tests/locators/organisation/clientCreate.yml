@@ -1,0 +1,23 @@
+list:
+  createButton: //button[contains(normalize-space(),'Create Client') or contains(text(), 'Add Client')]
+
+form:
+  modal: //div[contains(@class, 'modal-content')]
+  title: //h2[contains(text(), 'Create Client') or contains(text(), 'New Client')]
+  clientName: //input[@name='clientName' or @placeholder='Client Name']
+  clientId: //input[@name='clientId' or @placeholder='Client ID']
+  description: //textarea[@name='description']
+  region: //select[@name='region' or @role='listbox']
+  contactEmail: //input[@name='contactEmail']
+  statusToggle: //input[@type='checkbox' and @name='isActive']
+  contractDate: //input[@type='date' and @name='contractDate']
+  
+buttons:
+  save: //button[normalize-space()='Save' or normalize-space()='Create']
+  cancel: //button[normalize-space()='Cancel']
+  close: //button[contains(@class, 'close-icon')]
+
+messages:
+  errorToast: //div[contains(@class, 'toast-error')]
+  successToast: //div[contains(@class, 'toast-success')]
+  fieldError: //span[contains(@class, 'error-text')]

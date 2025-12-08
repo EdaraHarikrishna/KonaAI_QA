@@ -1,0 +1,36 @@
+navigation:
+  backButton: //button[contains(@class, 'back-button')]
+  breadcrumb: //nav[@aria-label='breadcrumb']
+
+header:
+  title: //h1[contains(@class, 'page-title')]
+  statusBadge: //span[contains(@class, 'status-badge')]
+  auditResponsibility: //span[contains(@class, 'audit-responsibility')]
+  projectId: //span[contains(@class, 'project-id')]
+
+buttons:
+  edit: //button[normalize-space()='Edit']
+  delete: //button[normalize-space()='Delete']
+  export: //button[normalize-space()='Export']
+
+details:
+  projectName: //div[@data-testid='project-name-value']
+  projectId: //div[@data-testid='project-id-value']
+  status: //div[@data-testid='status-value']
+  description: //div[@data-testid='description-value']
+  owner: //div[@data-testid='owner-value']
+  auditResponsibility: //div[@data-testid='audit-resp-value']
+  riskArea: //div[@data-testid='risk-area-value']
+  modules: //div[@data-testid='modules-value']
+  startDate: //div[@data-testid='start-date-value']
+  endDate: //div[@data-testid='end-date-value']
+  country: //div[@data-testid='country-value']
+  businessUnit: //div[@data-testid='business-unit-value']
+  businessDepartment: //div[@data-testid='business-dept-value']
+  createdBy: //div[@data-testid='created-by-value']
+  createdDate: //div[@data-testid='created-date-value']
+  updatedBy: //div[@data-testid='updated-by-value']
+  updatedDate: //div[@data-testid='updated-date-value']
+
+messages:
+  toastSuccess: //div[contains(@class, 'toast-success')]

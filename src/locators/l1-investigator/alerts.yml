@@ -1,9 +1,0 @@
-# Locators for L1 Investigator -> Alerts Queue
-header: "h1:has-text('My Alerts')"
-alertTable:
-  row: ".alert-row"
-  checkbox: ".alert-checkbox"
-  status: ".alert-status"
-filters:
-  severityDropdown: "#severity-filter"
-  dateRange: "#date-filter"

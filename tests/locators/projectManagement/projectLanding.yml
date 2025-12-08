@@ -1,0 +1,40 @@
+navigation:
+  projectsMenu: //span[normalize-space()='Projects']
+  allProjects: //span[normalize-space()='All Projects']
+
+controls:
+  viewToggle: //button[contains(@class, 'view-toggle')]
+  listViewBtn: //button[@aria-label='List View']
+  tileViewBtn: //button[@aria-label='Tile View']
+  searchBox: //input[@placeholder='Search projects' or @type='search']
+  
+filters:
+  trigger: //button[contains(@class, 'filter-button')]
+  moduleDropdown: //div[contains(@class, 'filter-section')][.//span[text()='Module']]//input
+  statusDropdown: //div[contains(@class, 'filter-section')][.//span[text()='Status']]//input
+  applyBtn: //button[contains(text(), 'Apply')]
+  clearBtn: //button[contains(text(), 'Clear') or contains(text(), 'Reset')]
+
+grid:
+  row: //tr[contains(@class, 'project-row')]
+  headers: //thead/tr/th
+  colName: //td[contains(@class, 'col-name')]
+  colOwner: //td[contains(@class, 'col-owner')]
+  colAudit: //td[contains(@class, 'col-audit')]
+  colRisk: //td[contains(@class, 'col-risk')]
+  colModules: //td[contains(@class, 'col-modules')]
+  colDate: //td[contains(@class, 'col-date')]
+  colStatus: //td[contains(@class, 'col-status')]
+  statusBadge: //span[contains(@class, 'badge')]
+  actionsMenu: //button[contains(@class, 'actions-menu-trigger')]
+  actionsDropdown: //div[contains(@class, 'actions-dropdown')]
+
+cards:
+  card: //div[contains(@class, 'project-card')]
+  cardName: //div[contains(@class, 'card-title')]
+  cardOwner: //div[contains(@class, 'card-owner')]
+  cardStatus: //div[contains(@class, 'card-status')]
+
+messages:
+  noProjects: //div[contains(text(), 'No projects found')]
+  errorToast: //div[contains(@class, 'toast-error')]

@@ -1,0 +1,53 @@
+{
+  "validProjectData": {
+    "projectName": "Automation Test Project",
+    "auditResponsibility": "Internal Audit",
+    "riskArea": "Fraud 360",
+    "projectScope": "This is a comprehensive test project for automation testing purposes",
+    "startDate": "01-01-2024",
+    "endDate": "31-12-2024",
+    "module": "pci",
+    "country": "United States",
+    "businessUnit": "Finance",
+    "businessDepartment": "Accounts Payable"
+  },
+  "dropdownOptions": {
+    "auditResponsibility": [
+      "Internal Audit",
+      "Legal"
+    ],
+    "riskArea": [
+      "Fraud 360",
+      "Corruption 360"
+    ],
+    "modules": [
+      "pci",
+      "soc",
+      "tms"
+    ],
+    "countries": [
+      "United States",
+      "United Kingdom",
+      "India",
+      "Canada"
+    ],
+    "businessUnits": [
+      "Finance",
+      "Technology"
+    ],
+    "businessDepartments": [
+      "Accounts Payable",
+      "IT Support"
+    ]
+  },
+  "invalidProjectData": {
+    "emptyProjectName": "",
+    "invalidStartDate": "32-13-2024",
+    "invalidEndDate": "00-00-0000",
+    "pastStartDate": "01-01-2020",
+    "endDateBeforeStartDate": {
+      "startDate": "31-12-2024",
+      "endDate": "01-01-2024"
+    }
+  }
+}

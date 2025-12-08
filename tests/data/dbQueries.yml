@@ -1,0 +1,40 @@
+project:
+  getByName: "SELECT * FROM Projects WHERE ProjectName = '{projectName}'"
+  getById: "SELECT * FROM Projects WHERE ProjectId = '{projectId}'"
+  getHistory: "SELECT * FROM ProjectHistory WHERE ProjectId = '{projectId}' ORDER BY Timestamp DESC"
+  # Landing Page Queries
+  getAll: "SELECT * FROM Projects ORDER BY ProjectName ASC"
+  searchByName: "SELECT * FROM Projects WHERE ProjectName LIKE '%{term}%'"
+  searchByOwner: "SELECT * FROM Projects WHERE Owner LIKE '%{term}%'"
+  searchByRisk: "SELECT * FROM Projects WHERE RiskArea LIKE '%{term}%'"
+  getByModule: "SELECT * FROM Projects WHERE Modules LIKE '%{module}%'"
+  getByStatus: "SELECT * FROM Projects WHERE Status = '{status}'"
+  getCountByOwner: "SELECT COUNT(*) as Count FROM Projects WHERE Owner = '{owner}'"
+
+audit:
+  getByProjectId: "SELECT * FROM AuditLogs WHERE ProjectId = '{projectId}'"
+  getByClientId: "SELECT * FROM AuditLogs WHERE ClientId = '{clientId}'"
+  getLastLog: "SELECT TOP 1 * FROM AuditLogs WHERE ClientId = '{clientId}' ORDER BY Timestamp DESC"
+
+dataManager:
+  getEventsByProjectId: "SELECT * FROM DataManagerEvents WHERE ProjectId = '{projectId}'"
+
+system:
+  getErrorLogs: "SELECT * FROM ErrorLogs WHERE Timestamp > DATEADD(minute, -1, GETDATE())"
+
+client:
+  getByName: "SELECT * FROM Clients WHERE ClientName = '{clientName}'"
+  getById: "SELECT * FROM Clients WHERE ClientId = '{clientId}'"
+  getData: "SELECT * FROM ClientData WHERE ClientId = '{clientId}'"
+  getLicense: "SELECT * FROM ClientLicense WHERE ClientId = '{clientId}'"
+  getMetadata: "SELECT * FROM ClientMetadata WHERE ClientId = '{clientId}'"
+  getConfig: "SELECT * FROM ClientConfig WHERE ClientId = '{clientId}'"
+  getUsers: "SELECT * FROM Users WHERE ClientId = '{clientId}'"
+  getRoles: "SELECT * FROM Roles WHERE ClientId = '{clientId}'"
+  searchByName: "SELECT * FROM Clients WHERE ClientName LIKE '%{term}%'"
+  searchByDomain: "SELECT * FROM Clients WHERE Domain LIKE '%{term}%'"
+  getAll: "SELECT * FROM Clients ORDER BY ClientName ASC"
+  countProjects: "SELECT COUNT(*) as Count FROM Projects WHERE ClientId = '{clientId}'"
+  countUsers: "SELECT COUNT(*) as Count FROM Users WHERE ClientId = '{clientId}'"
+  getModules: "SELECT ModuleName FROM ClientModules WHERE ClientId = '{clientId}' AND IsEnabled = 1"
+  getByStatus: "SELECT * FROM Clients WHERE StatusId = '{statusId}'"

@@ -6,3 +6,9 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+tests/.auth/
+
+# Logs and Reports
+tests/logs/
+tests/reports/
+.env

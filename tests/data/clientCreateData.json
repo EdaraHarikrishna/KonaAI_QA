@@ -1,0 +1,18 @@
+{
+  "validClient": {
+    "clientName": "Auto Client {timestamp}",
+    "clientId": "AC-{timestamp}",
+    "description": "Automated Test Client",
+    "region": "US-East",
+    "contactEmail": "admin@autoclient.com",
+    "isActive": true
+  },
+  "duplicateClient": {
+    "clientName": "Existing Client",
+    "clientId": "EXIST-001"
+  },
+  "invalidClient": {
+    "clientName": "", 
+    "contactEmail": "invalid-email"
+  }
+}

@@ -1,0 +1,15 @@
+fields:
+  username: //input[@id='email']
+  password: //input[@id='password']
+
+buttons:
+  login: //span[normalize-space()='Sign In']
+  logout: //button[@title='Logout']
+
+messages:
+  error: //div[contains(@class, 'error') or contains(@class, 'alert')]
+
+validation:
+  logoText: //span[@class='logo-text']
+  mainHeading: //h1[@class='main-heading']
+  userName: //span[@class='user-name']

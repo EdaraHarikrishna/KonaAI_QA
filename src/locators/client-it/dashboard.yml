@@ -1,9 +1,0 @@
-# Locators for Client IT -> Dashboard
-header: "h1:has-text('Client IT Dashboard')"
-systemStatus:
-  panel: "#system-status-panel"
-  uptime: ".uptime-stat"
-  errors: ".error-count"
-userManagement:
-  link: "a[href='/users']"
-  addUserBtn: "#add-user-btn"

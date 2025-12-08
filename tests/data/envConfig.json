@@ -1,0 +1,18 @@
+{
+  "qa": {
+    "baseUrl": "https://konaai-dev.mykonaai.com",
+    "timeout": 30000
+  },
+  "dev": {
+    "baseUrl": "https://konaai-dev.mykonaai.com",
+    "timeout": 30000
+  },
+  "stage": {
+    "baseUrl": "https://stage.example.com",
+    "timeout": 60000
+  },
+  "prod": {
+    "baseUrl": "https://prod.example.com",
+    "timeout": 60000
+  }
+}

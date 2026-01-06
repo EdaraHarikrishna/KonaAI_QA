@@ -1,0 +1,27 @@
+{
+  "loginVerification": {
+    "passwordMaskValue": "SecretPass123",
+    "buttonEnableCheck": {
+      "email": "test@test.com",
+      "password": "password"
+    },
+    "invalidCredentials": {
+      "email": "wrong@konaai.com",
+      "password": "WrongPass!"
+    },
+    "whitespaceInput": "   "
+  },
+  "ulaScenarios": {
+    "testUser": {
+      "email": "ula_test_user@konaai.com",
+      "password": "Test@123"
+    }
+  },
+  "lockoutScenarios": {
+    "lockedUser": {
+      "email": "locked_user@konaai.com",
+      "wrongPassword": "WrongPass",
+      "correctPassword": "CorrectPass123"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# Locators for Users Screen (Organisation > Users)
+
+navigation:
+  menuOrganisation: //span[normalize-space()='Organisation']
+  menuUsers: //span[normalize-space()='Users']
+
+list:
+  header: //h2[contains(text(), 'Users') or contains(text(), 'User Management')]
+  addUserButton: //button[contains(normalize-space(), 'Add User') or contains(normalize-space(), 'Add Member') or contains(normalize-space(), '+ Member')]
+  searchBox: //input[@placeholder='Search' or @type='search']
+  
+  # Filters
+  statusFilter: //select[@name='statusFilter' or @aria-label='Filter by status']
+  
+  # Grid
+  table: //table[contains(@class, 'users-table')]
+  headers: //table//th
+  rows: //table//tbody//tr
+  
+  # Pagination
+  pagination: //div[contains(@class, 'pagination')]
+  nextPage: //button[contains(@class, 'pagination-next')]
+  
+  # Row Actions (Relative to row)
+  editIcon: ./td//button[contains(@class, 'edit') or @title='Edit']
+  deleteIcon: ./td//button[contains(@class, 'delete') or @title='Delete']
+  deactivateIcon: ./td//button[contains(@class, 'deactivate') or @title='Deactivate']
+  reactivateIcon: ./td//button[contains(@class, 'reactivate') or @title='Reactivate']
+  resendInviteLink: ./td//a[contains(text(), 'Resend')]
+  
+form:
+  modal: //div[contains(@class, 'modal') or @role='dialog']
+  title: //h2[contains(text(), 'Add User') or contains(text(), 'Edit User')]
+  
+  # Fields
+  firstName: //input[@name='firstName']
+  lastName: //input[@name='lastName']
+  email: //input[@name='email']
+  phone: //input[@name='phone' or @name='phoneNumber']
+  role: //select[@name='role']
+  status: //select[@name='status']
+  project: //select[@name='project'] # For project assignment
+  
+  # Read-only
+  emailDisabled: //input[@name='email' and @disabled]
+  
+  buttons:
+    save: //button[normalize-space()='Save']
+    invite: //button[normalize-space()='Invite']
+    cancel: //button[normalize-space()='Cancel']
+
+dialogs:
+  confirmation: //div[contains(@class, 'confirmation-modal')]
+  confirmButton: //button[normalize-space()='Confirm' or normalize-space()='Yes']
+  cancelButton: //button[normalize-space()='Cancel' or normalize-space()='No']
+
+messages:
+  successToast: //div[contains(@class, 'toast-success')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  fieldError: //span[contains(@class, 'error-text')]

@@ -1,0 +1,91 @@
+# Locators for Questionnaire Builder
+
+navigation:
+  sidebarItem: //a[contains(., 'Questionnaire Builder') or contains(., 'Questionnaire')]
+  organisationTab: //a[contains(., 'Organisation')] # Context check
+
+landing:
+  title: //h1[normalize-space()='Questionnaire Builder']
+  subtitle: //p[contains(@class, 'subtitle')]
+  
+  # Tabs
+  tabQuestionnaire: //div[contains(@class, 'tab') and contains(text(), 'Questionnaire')]
+  tabSections: //div[contains(@class, 'tab') and contains(text(), 'Sections')]
+  tabQuestionBank: //div[contains(@class, 'tab') and contains(text(), 'Question Bank')]
+  
+  # Toolbar
+  searchBar: //input[@placeholder='Search Questionnaires']
+  searchIcon: //i[contains(@class, 'search')]
+  createButton: //button[contains(normalize-space(), '+ Questionnaire')]
+  gridViewIcon: //button[contains(@class, 'grid-view')]
+  listViewIcon: //button[contains(@class, 'list-view')]
+  
+  # List/Table
+  table: //table
+  row: //tbody/tr
+  gridCard: //div[contains(@class, 'card')]
+  emptyState: //div[contains(@class, 'empty-state')]
+  
+  # Row Actions
+  nameLink: ./td[1]//a
+  contextMenu: ./td//button[contains(@class, 'menu') or contains(@class, 'ellipsis')]
+  
+  # Context Menu Options
+  menuRename: //li[contains(text(), 'Rename')]
+  menuDelete: //li[contains(text(), 'Delete Permanently')]
+
+builder:
+  backButton: //button[contains(@class, 'back')]
+  pageTitle: //h2[contains(text(), 'Questionnaire') and not(contains(text(), 'Builder'))]
+  
+  # Main Header
+  nameInput: //input[@placeholder='Enter questionnaire name']
+  roleDropdown: //select[@aria-label='Review Role']
+  statusBadge: //span[contains(@class, 'status')]
+  saveButton: //button[normalize-space()='Save']
+  previewButton: //button[normalize-space()='Preview']
+  undoButton: //button[@title='Undo']
+  redoButton: //button[@title='Redo']
+  
+  # Left Panel
+  leftPanel: //div[contains(@class, 'left-panel')]
+  addSectionButton: //button[contains(normalize-space(), '+ Add Section')]
+  sectionList: //div[contains(@class, 'section-list')]
+  sectionItem: //div[contains(@class, 'section-item')]
+  sectionDeleteIcon: //button[contains(@class, 'delete-section')]
+  
+  # Main Content (Canvas)
+  mainPanel: //div[contains(@class, 'main-panel')]
+  sectionHeader: //h3[contains(@class, 'section-title')]
+  addQuestionButton: //button[contains(normalize-space(), '+ Add Question')]
+  questionBlock: //div[contains(@class, 'question-block')]
+  questionLabel: //label[contains(@class, 'question-label')]
+  questionTypeLabel: //span[contains(@class, 'type-label')]
+
+modals:
+  # Generic
+  container: //div[contains(@class, 'modal-container')]
+  title: //h2[contains(@class, 'modal-title')]
+  closeButton: //button[contains(@class, 'close')]
+  cancelButton: //button[normalize-space()='Cancel']
+  confirmButton: //button[normalize-space()='Confirm' or normalize-space()='Delete' or normalize-space()='Select']
+  selectButton: //button[normalize-space()='Select']
+  
+  # Add Section
+  sectionSearch: //input[@placeholder='Search Section']
+  sectionList: //div[contains(@class, 'modal-section-list')]
+  sectionCheckbox: //input[@type='checkbox']
+  
+  # Add Question
+  questionTypeSelect: //select[@name='questionType']
+  questionLabelInput: //input[@name='label']
+  optionInput: //input[contains(@class, 'option-input')]
+  addOptionButton: //button[contains(text(), 'Add Option')]
+
+  # Rename
+  renameInput: //input[@name='newName']
+
+messages:
+  successToast: //div[contains(@class, 'toast-success')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  validationError: //span[contains(@class, 'error-text')]

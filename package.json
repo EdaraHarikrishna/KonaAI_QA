@@ -1,6 +1,6 @@
 {
-  "name": "enterprise-automation",
-  "version": "1.0.0",
+  "name": "konaai-2.0-automation",
+  "version": "1.0.1",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
@@ -16,7 +16,7 @@
   "keywords": [],
   "author": "Hari Krishna Edara",
   "license": "ISC",
-  "description": "Enterprise Automation",
+  "description": "KonaAi 2.0 Enterprise Automation",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
     "@types/js-yaml": "^4.0.9",
@@ -36,6 +36,8 @@
   },
   "dependencies": {
     "mssql": "^12.2.0",
-    "winston": "^3.18.3"
+    "otpauth": "^9.4.1",
+    "winston": "^3.18.3",
+    "xlsx": "^0.18.5"
   }
 }

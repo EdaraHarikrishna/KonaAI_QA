@@ -1,10 +1,10 @@
 {
   "qa": {
-    "baseUrl": "https://konaai-dev.mykonaai.com",
+    "baseUrl": "https://konaai-dit.mykonaai.com/login",
     "timeout": 30000
   },
   "dev": {
-    "baseUrl": "https://konaai-dev.mykonaai.com",
+    "baseUrl": "https://konaai-dit.mykonaai.com/login",
     "timeout": 30000
   },
   "stage": {

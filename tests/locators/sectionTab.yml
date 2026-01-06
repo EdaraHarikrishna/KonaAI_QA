@@ -1,0 +1,46 @@
+# Locators for Section Tab (Questionnaire Builder > Sections)
+
+navigation:
+  tabSections: //div[contains(@class, 'tab') and contains(text(), 'Sections')]
+
+landing:
+  searchBar: //input[@placeholder='Search Sections']
+  addSectionButton: //button[contains(normalize-space(), '+ Section')]
+  
+  # Table
+  table: //table
+  headers: //table//th
+  headerName: //th[contains(text(), 'Section Name')]
+  headerDescription: //th[contains(text(), 'Description')]
+  headerCreatedOn: //th[contains(text(), 'Created On')]
+  rows: //tbody/tr
+  cellName: ./td[1]
+  cellDescription: ./td[2]
+  cellCreatedOn: ./td[3]
+  emptyState: //div[contains(@class, 'empty-state') and contains(., 'No sections available')]
+
+form:
+  modal: //div[contains(@class, 'modal') or @role='dialog']
+  title: //h2[contains(text(), 'Create New Section')]
+  
+  # Fields
+  sectionName: //input[@name='sectionName' or @placeholder='Enter section name']
+  description: //textarea[@name='description' or @placeholder='Enter section description']
+  selectQuestionsInput: //input[@placeholder='Search questions...']
+  selectQuestionsDropdown: //div[contains(@class, 'select-options')] # Generic guess, or reuse input to type and enter
+  
+  buttons:
+    save: //button[normalize-space()='Save' or normalize-space()='Submit']
+    cancel: //button[normalize-space()='Cancel']
+    closeIcon: //button[contains(@class, 'close') or @aria-label='Close']
+
+preview:
+  panel: //div[contains(@class, 'preview-panel') or contains(@class, 'drawer')]
+  title: //h3[contains(@class, 'preview-title')]
+  description: //p[contains(@class, 'preview-description')]
+  createdOn: //span[contains(@class, 'preview-date')]
+
+messages:
+  successToast: //div[contains(@class, 'toast-success')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  validationError: //span[contains(@class, 'error-text')]

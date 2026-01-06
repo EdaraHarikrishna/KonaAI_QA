@@ -1,0 +1,58 @@
+# Locators for Roles Management Screen (Organisation > Roles)
+
+navigation:
+  menuOrganisation: //span[normalize-space()='Organisation']
+  menuRoles: //span[normalize-space()='Roles']
+
+list:
+  header: //h2[contains(text(), 'Roles')]
+  description: //p[contains(text(), 'Create new roles and manage permissions')]
+  searchBar: //input[@placeholder='Search Roles' or @placeholder='Search'] 
+  cloneButton: //button[contains(normalize-space(), 'Clone Role')]
+  roleTable: //table
+  roleRows: //table//tbody//tr
+  emptyState: //div[contains(text(), 'No records found') or contains(@class, 'empty-state')]
+  
+  columns:
+    roles: //th[contains(text(), 'Roles/Permissions')]
+    description: //th[contains(text(), 'Description')]
+    actions: //th[contains(text(), 'Actions')]
+
+  actions:
+    view: "[title='View']"
+    edit: "[title='Edit']"
+    clone: "[title='Clone']"
+    delete: "[title='Delete']"
+    disabledEdit: "[title='Edit'][disabled]"
+    disabledDelete: "[title='Delete'][disabled]"
+
+  pagination:
+    container: //div[contains(@class, 'pagination')]
+    next: //button[@aria-label='Next page']
+    prev: //button[@aria-label='Previous page']
+  
+form:
+  modal: //div[contains(@class, 'modal') or @role='dialog']
+  title: //h2[contains(text(), 'Clone Role') or contains(text(), 'Duplicate Role')]
+  baseRole: //select[@id='baseRole' or @name='baseRole']
+  baseRoleOptions: //select[@id='baseRole' or @name='baseRole']/option
+  roleTitle: //input[@id='roleTitle' or @name='roleTitle']
+  roleDescription: //textarea[@id='roleDescription' or @name='roleDescription']
+  
+  permissionMatrix:
+    container: //div[contains(@class, 'permission-matrix')]
+    header: //div[contains(@class, 'matrix-header')]
+    rows: //div[contains(@class, 'matrix-row')]
+    # Dynamic locator pattern: //tr[contains(., 'Module Name')]//input[@type='checkbox' and @name='view']
+    
+  buttons:
+    save: //button[normalize-space()='Save' or normalize-space()='Create']
+    cancel: //button[normalize-space()='Cancel']
+    close: //button[contains(@class, 'close')]
+    confirmDelete: //button[contains(text(), 'Delete') and contains(@class, 'danger')]
+
+messages:
+  successToast: //div[contains(@class, 'toast-success')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  fieldError: //span[contains(@class, 'error-text')]
+  warningAlert: //div[contains(@class, 'alert-warning')]

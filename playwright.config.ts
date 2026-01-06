@@ -1,32 +1,34 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as path from 'path';
 import dotenv from 'dotenv';
-import { WaitTime } from './tests/utils/waitTime.util';
 
 dotenv.config();
 
 export default defineConfig({
   globalSetup: require.resolve('./tests/global-setup'),
   testDir: './tests/specs',
-  timeout: WaitTime.testTimeout,
+  testMatch: '**/*.spec.ts',
+  // Timeout: 0 (No limit) as per previous WaitTime.testTimeout
+  timeout: 0,
   expect: {
-    timeout: WaitTime.apiResponse,
+    // 3000ms as per previous WaitTime.apiResponse
+    timeout: 3000,
   },
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  
+
   // Retry Configuration for Self-Healing
   // - First run: All tests execute
   // - If test fails: Self-healing activates, YAML updates, test retries ONCE
   // - If still fails: Test marked as failed
   retries: process.env.CI ? 2 : 1,  // 1 retry for self-healing
-  
+
   // Workers Configuration
   // CI: 1 worker (for stability)
   // Local: 6 workers (for parallel execution as requested)
   workers: 6,
   reporter: [
-    ['html', { outputFolder: 'tests/reports', open: 'never' }],
+    ['html', { outputFolder: 'tests/reports', open: 'never', title: 'KonaAi 2.0 Automation Report' }],
     ['json', { outputFile: 'tests/reports/summary.json' }],
     ['list']
   ],
@@ -38,14 +40,14 @@ export default defineConfig({
     viewport: null,
     launchOptions: {
       headless: false,
-      slowMo: WaitTime.interaction,
+      slowMo: 1000,
       args: ['--start-maximized']
     }
   },
   projects: [
     {
       name: 'Google Chrome',
-      use: { 
+      use: {
         channel: 'chrome',
         viewport: null
       },

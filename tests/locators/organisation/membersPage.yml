@@ -1,0 +1,62 @@
+# Locators for Client Members Screen (Organisation > Members)
+
+navigation:
+  menuOrganisation: //span[normalize-space()='Organisation']
+  menuMembers: //span[normalize-space()='Members']
+
+list:
+  header: //h2[contains(text(), 'Members')]
+  description: //p[contains(@class, 'page-description')]
+  addMemberButton: //button[contains(normalize-space(), 'Add Member') or contains(text(), 'Invite Member')]
+  searchBox: //input[@placeholder='Search' or @type='search']
+  
+  # Grid
+  table: //table[contains(@class, 'members-table')]
+  headers: //table//th
+  rows: //table//tbody//tr
+  
+  # Columns (relative to row)
+  colName: ./td[contains(@class, 'name')]
+  colEmail: ./td[contains(@class, 'email')]
+  colRole: ./td[contains(@class, 'role')]
+  colStatus: ./td[contains(@class, 'status')]
+  colAction: ./td[contains(@class, 'action')]
+  
+  # Action Icons
+  editIcon: //button[contains(@class, 'edit-icon') or @title='Edit']
+  deleteIcon: //button[contains(@class, 'delete-icon') or @title='Delete']
+  reinviteLink: //a[contains(text(), 'Re-invite')]
+  
+  # Pagination
+  paginationContainer: //div[contains(@class, 'pagination')]
+  nextPage: //button[@aria-label='Next page']
+  prevPage: //button[@aria-label='Previous page']
+  itemsPerPage: //select[contains(@class, 'items-per-page')]
+
+form:
+  modal: //div[contains(@class, 'modal') or @role='dialog']
+  title: //h2[contains(text(), 'Add Member') or contains(text(), 'Edit Member')]
+  
+  # Fields
+  firstName: //input[@name='firstName']
+  lastName: //input[@name='lastName']
+  email: //input[@name='email']
+  phone: //input[@name='phone' or @name='phoneNumber']
+  role: //select[@name='role']
+  status: //select[@name='status'] # Only for Edit
+  
+  # Read-only indicators
+  emailDisabled: //input[@name='email' and @disabled]
+  statusDisabled: //input[@name='status' and @disabled]
+  
+  buttons:
+    invite: //button[normalize-space()='Invite']
+    save: //button[normalize-space()='Save']
+    cancel: //button[normalize-space()='Cancel']
+    close: //button[contains(@class, 'close')]
+
+messages:
+  successToast: //div[contains(@class, 'toast-success')]
+  errorToast: //div[contains(@class, 'toast-error')]
+  fieldError: //span[contains(@class, 'error-text')] # Generic inline error
+  noChangesEvent: //div[contains(text(), 'No changes detected')]

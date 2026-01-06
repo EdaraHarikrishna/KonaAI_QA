@@ -1,0 +1,51 @@
+# Locators for Question Bank Tab (Questionnaire Builder > Question Bank)
+
+navigation:
+  tabQuestionBank: //div[contains(@class, 'tab') and contains(text(), 'Question Bank')]
+
+landing:
+  searchBar: //input[@placeholder='Search Questions']
+  addQuestionButton: //button[contains(normalize-space(), '+ Question')]
+  
+  # Table
+  table: //table
+  headers: //table//th
+  headerQuestion: //th[contains(text(), 'Question')]
+  headerType: //th[contains(text(), 'Type')]
+  headerCreatedOn: //th[contains(text(), 'Created On')]
+  rows: //tbody/tr
+  emptyState: //div[contains(@class, 'empty-state') and contains(., 'No questions available')]
+
+form:
+  modal: //div[contains(@class, 'modal') or @role='dialog']
+  title: //h2[contains(text(), 'Add Question')]
+  
+  # Fields
+  questionText: //input[@placeholder='What do you want to ask?']
+  
+  # Question Type (Custom Dropdown)
+  questionTypeTrigger: //div[contains(text(), 'Select Question Type') or @class='dropdown-trigger'] | //input[@placeholder='Select Question Type']
+  questionTypeOption: //div[contains(@class, 'option') or contains(@class, 'item')] # Base locator for options
+  
+  # Controls
+  requiredToggle: //input[@type='checkbox']
+  requiredLabel: //label[contains(text(), 'Required')]
+  copyIcon: //button[contains(@class, 'copy') or ./i[contains(@class, 'copy')]] # Icon near required
+  deleteIcon: //button[contains(@class, 'delete') or ./i[contains(@class, 'trash')]] # Icon near required
+  
+  # Rules
+  addRuleLink: //button[contains(normalize-space(), '+ Add Rule')]
+  ruleText: //div[contains(text(), 'Always go to Next Question')]
+  
+  buttons:
+    save: //button[normalize-space()='Save']
+    cancel: //button[normalize-space()='Cancel']
+    closeIcon: //button[contains(@class, 'close') or @aria-label='Close']
+
+preview:
+  panel: //div[contains(@class, 'preview-panel') or contains(@class, 'drawer')]
+  questionText: //div[contains(@class, 'preview-question-text')]
+  questionType: //div[contains(@class, 'preview-question-type')]
+
+messages:
+  validationError: //span[contains(@class, 'error-text')]

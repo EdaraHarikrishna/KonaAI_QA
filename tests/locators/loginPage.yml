@@ -1,15 +1,20 @@
 fields:
-  username: //input[@id='email']
-  password: //input[@id='password']
-
+  username: //input[@id='login-email']
+  password: //input[@id='login-password']
 buttons:
-  login: //span[normalize-space()='Sign In']
-  logout: //button[@title='Logout']
-
+  login: //button[@id='login-submit-button']
+  sso: //button[@id='login-sso-button']
+  logout: //button[@id='sidebar-logout-btn']
 messages:
-  error: //div[contains(@class, 'error') or contains(@class, 'alert')]
-
+  error: //div[@id='login-error-message']
+  inlineError: //span[contains(@class, 'invalid-feedback')]
+ula:
+  modal: //div[@id='ula-modal']
+  content: //div[@id='ula-content']
+  acceptCheckbox: //input[@id='ula-agree-checkbox']
+  acceptButton: //button[@id='ula-accept-button']
+  declineButton: //button[@id='ula-decline-button']
 validation:
   logoText: //span[@class='logo-text']
-  mainHeading: //h1[@class='main-heading']
-  userName: //span[@class='user-name']
+  mainHeading: //span[@id='logo-text']
+  userName: //div[@id='sidebar-user-profile']

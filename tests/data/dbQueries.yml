@@ -38,3 +38,16 @@ client:
   countUsers: "SELECT COUNT(*) as Count FROM Users WHERE ClientId = '{clientId}'"
   getModules: "SELECT ModuleName FROM ClientModules WHERE ClientId = '{clientId}' AND IsEnabled = 1"
   getByStatus: "SELECT * FROM Clients WHERE StatusId = '{statusId}'"
+
+userAudit:
+  getLastByEmail: "SELECT TOP 1 ua.* FROM UserAudit ua JOIN Users u ON ua.UserId = u.UserId WHERE u.Email = '{email}' ORDER BY ua.LoginTimestamp DESC"
+  getLoginsToday: "SELECT * FROM UserAudit ua JOIN Users u ON ua.UserId = u.UserId WHERE u.Email = '{email}' AND CAST(ua.LoginTimestamp AS DATE) = CAST(GETDATE() AS DATE) ORDER BY ua.LoginTimestamp DESC"
+
+user:
+  getByEmail: "SELECT * FROM Users WHERE Email = '{email}'"
+  updateBlockStatus: "UPDATE Users SET IsLocked = {status} WHERE Email = '{email}'"
+  resetULA: "UPDATE UserAgreements SET IsAgreed = 0 WHERE UserId = (SELECT UserId FROM Users WHERE Email = '{email}')"
+  acceptULA: "UPDATE UserAgreements SET IsAgreed = 1 WHERE UserId = (SELECT UserId FROM Users WHERE Email = '{email}')"
+  getULAStatus: "SELECT IsAgreed FROM UserAgreements WHERE UserId = (SELECT UserId FROM Users WHERE Email = '{email}')"
+  updateClientULA: "UPDATE ClientConfig SET ULAContent = '{content}' WHERE ClientId = '{clientId}'"
+

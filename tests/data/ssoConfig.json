@@ -1,0 +1,34 @@
+{
+  "ssoEnabled": {
+    "microsoft": false,
+    "okta": true,
+    "auth0": false,
+    "google": false
+  },
+  "credentials": {
+    "microsoft": {
+      "url": "https://login.microsoftonline.com",
+      "username": "user@example.com",
+      "password": "secretPassword",
+      "secret": "YOUR_BASE32_SECRET"
+    },
+    "okta": {
+      "url": "https://your-org.okta.com",
+      "username": "user@example.com",
+      "password": "secretPassword",
+      "secret": ""
+    },
+    "auth0": {
+      "url": "https://your-tenant.auth0.com",
+      "username": "user@example.com",
+      "password": "secretPassword",
+      "secret": ""
+    },
+    "google": {
+      "url": "https://accounts.google.com",
+      "username": "user@example.com",
+      "password": "secretPassword",
+      "secret": ""
+    }
+  }
+}

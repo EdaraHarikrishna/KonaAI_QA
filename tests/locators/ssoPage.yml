@@ -1,0 +1,48 @@
+# SSO Provider Locators
+
+buttons:
+  ssoLoginBtn: "//button[contains(text(), 'SSO Login')]" # Main SSO button on your app
+  microsoftBtn: "//button[contains(text(), 'Microsoft')]"
+  oktaBtn: "//button[contains(text(), 'Okta')]"
+  auth0Btn: "//button[contains(text(), 'Auth0')]"
+  googleBtn: "//button[contains(text(), 'Google')]"
+
+providers:
+  microsoft:
+    username: "input[name='loginfmt']"
+    nextBtn: "input[id='idSIButton9']"
+    password: "input[name='passwd']"
+    signInBtn: "input[value='Sign in']"
+    staySignedInBtn: "input[value='Yes']"
+    otpInput: "input[name='otc']"
+    verifyBtn: "input[value='Verify']"
+    error: "//div[@id='usernameError' or contains(@class, 'error')]"
+
+  okta:
+    username: "input[name='username']"
+    password: "input[name='password']"
+    signInBtn: "input[type='submit'][value='Sign In']"
+    otpInput: "input[name='answer']"
+    verifyBtn: "input[value='Verify']"
+    error: "//p[contains(@class, 'okta-form-input-error') or contains(@class, 'o-form-error')]"
+
+  auth0:
+    username: "input[name='email']"
+    password: "input[name='password']"
+    signInBtn: "button[type='submit']"
+    otpInput: "input[name='code']"
+    verifyBtn: "button[type='submit']"
+    error: "//span[@id='error-element-password']"
+
+  google:
+    username: "input[type='email']"
+    nextUsernameBtn: "//div[@id='identifierNext']"
+    password: "input[type='password']"
+    nextPasswordBtn: "//div[@id='passwordNext']"
+    otpInput: "input[type='tel']"
+    totpNextBtn: "//div[@id='totpNext']"
+    error: "//div[contains(text(), 'Wrong password') or contains(text(), 'Couldn')]"
+
+validation:
+  welcomeMessage: "//h1[contains(text(), 'Welcome')]"
+  dashboardElement: ".dashboard-container"

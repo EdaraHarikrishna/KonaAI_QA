@@ -29,7 +29,14 @@
         "paths": {
             "@/*": [
                 "tests/*"
-            ]
+            ],
+            "@config/*": ["tests/config/*"],
+            "@core/*": ["tests/core/*"],
+            "@fixtures": ["tests/core/fixtures"],
+            "@utils/*": ["tests/utils/*"],
+            "@pages/*": ["tests/pages/*"],
+            "@locators/*": ["tests/locators/*"],
+            "@data/*": ["tests/data/*"]
         }, /* Specify a set of entries that re-map imports to additional lookup locations. */
         // "rootDirs": [],                                   /* Allow multiple folders to be treated as one when resolving modules. */
         // "typeRoots": [],                                  /* Specify multiple folders that act like './node_modules/@types'. */

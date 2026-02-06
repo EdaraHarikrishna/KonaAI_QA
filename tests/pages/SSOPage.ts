@@ -1,6 +1,5 @@
 import { Page } from '@playwright/test';
 import { BasePage } from '../core/BasePage';
-import { Env } from '../../config/env.util';
 import * as OTPAuth from 'otpauth';
 
 export class SSOPage extends BasePage {
@@ -13,14 +12,14 @@ export class SSOPage extends BasePage {
      * Navigates to the application login page
      */
     async navigateToLogin() {
-        await this.actions.navigateTo(Env.BASE_URL);
+        await this.actions.navigateTo(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com');
     }
 
     /**
-     * Clicks the "Sign In with SSO" button on the KonaAI Login Page
+     * Clicks the "Sign In with SSO" button on the KonaAi2.0 Login Page
      */
     async initiateSSOLogin() {
-        this.logger.info('Initiating SSO Login flow from KonaAI Login Page...');
+        this.logger.info('Initiating SSO Login flow from KonaAi2.0 Login Page...');
         // We need to load loginPage locators as well, or define the SSO button in ssoPage.yml
         // Assuming we added 'sso' to loginPage.yml, we can access it if we load it, or we just add it to ssoPage.yml
         // For simplicity, let's use a specific locator here or ensure ssoPage.yml has the button
@@ -126,7 +125,7 @@ export class SSOPage extends BasePage {
             this.logger.info('"Stay Signed In" prompt did not appear.');
         }
 
-        await this.page.waitForURL(Env.BASE_URL, { timeout: 30000 });
+        await this.page.waitForURL(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com', { timeout: 30000 });
         this.logger.info('Microsoft Login Completed.');
     }
 
@@ -164,7 +163,7 @@ export class SSOPage extends BasePage {
             await this.actions.click(this.locators.providers.okta.verifyBtn, 'Verify Button');
         }
 
-        await this.page.waitForURL(Env.BASE_URL, { timeout: 30000 });
+        await this.page.waitForURL(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com', { timeout: 30000 });
         this.logger.info('Okta Login Completed.');
     }
 
@@ -191,7 +190,7 @@ export class SSOPage extends BasePage {
             await this.actions.click(this.locators.providers.auth0.verifyBtn, 'Verify Button');
         }
 
-        await this.page.waitForURL(Env.BASE_URL, { timeout: 30000 });
+        await this.page.waitForURL(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com', { timeout: 30000 });
         this.logger.info('Auth0 Login Completed.');
     }
 
@@ -222,7 +221,7 @@ export class SSOPage extends BasePage {
             await this.actions.click(this.locators.providers.google.totpNextBtn, 'Verify Button');
         }
 
-        await this.page.waitForURL(Env.BASE_URL, { timeout: 30000 });
+        await this.page.waitForURL(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com', { timeout: 30000 });
         this.logger.info('Google Login Completed.');
     }
 }

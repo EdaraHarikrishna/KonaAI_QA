@@ -48,13 +48,13 @@ test.describe('Project Landing Page (All Projects)', () => {
     // --- Content Verification (TC 7-13) ---
     test('TC 7: Verify Project Name is displayed correctly', async () => {
         await landingPage.switchToListView();
-        const name = await page.locator(landingPage.locatorsPublic.grid.colName).first().innerText();
-        expect(name).toBeTruthy();
+        const name = page.locator(landingPage.locatorsPublic.grid.colName).first();
+        await expect(name).toHaveText(/.+/); // Match any non-empty text
     });
 
     test('TC 8: Verify Owner is displayed correctly', async () => {
-        const owner = await page.locator(landingPage.locatorsPublic.grid.colOwner).first().innerText();
-        expect(owner).toBeTruthy();
+        const owner = page.locator(landingPage.locatorsPublic.grid.colOwner).first();
+        await expect(owner).toHaveText(/.+/); // Match any non-empty text
     });
 
     test('TC 11: Verify Modules Enabled are displayed correctly', async () => {

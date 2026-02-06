@@ -1,0 +1,529 @@
+﻿
+> konaai-covasant-application-automation@1.0.1 lint
+> eslint tests scripts playwright.config.ts
+
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\playwright.config.ts
+  1:24  error  'devices' is defined but never used  @typescript-eslint/no-unused-vars
+  2:13  error  'path' is defined but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\scripts\generate-flakiness-dashboard.ts
+  0:0  error  Parsing error: "parserOptions.project" has been provided for @typescript-eslint/parser.
+The file was not found in any of the provided project(s): scripts\generate-flakiness-dashboard.ts
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\scripts\generate-healing-report.ts
+  0:0  error  Parsing error: "parserOptions.project" has been provided for @typescript-eslint/parser.
+The file was not found in any of the provided project(s): scripts\generate-healing-report.ts
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\scripts\generateTemplateExcel.js
+  0:0  error  Parsing error: "parserOptions.project" has been provided for @typescript-eslint/parser.
+The file was not found in any of the provided project(s): scripts\generateTemplateExcel.js
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\AuthManager.ts
+  1:16  error  'BrowserContext' is defined but never used  @typescript-eslint/no-unused-vars
+  5:13  error  'fs' is defined but never used              @typescript-eslint/no-unused-vars
+  6:13  error  'path' is defined but never used            @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\SelfHealingEngine.ts
+    1:16  error  'Locator' is defined but never used                                    @typescript-eslint/no-unused-vars
+  111:47  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  176:12  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  192:33  error  'old' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  250:13  error  'base64Image' is assigned a value but never used                       @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\fixtures.ts
+  25:46  error  Unnecessary escape character: \/                                                no-useless-escape
+  47:33  error  'customLogger' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  67:18  error  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\global-setup.ts
+  3:28  error  'config' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\LoginPage.ts
+   58:11  warning  Unexpected use of page.waitForTimeout()                          playwright/no-wait-for-timeout
+   85:5   error    Replace inputValue() with toHaveValue()                          playwright/prefer-web-first-assertions
+  131:62  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientCreatePage.ts
+   3:10  error  'YamlUtil' is defined but never used                                                                                                                                @typescript-eslint/no-unused-vars
+   4:10  error  'DbUtil' is defined but never used                                                                                                                                  @typescript-eslint/no-unused-vars
+  25:32  error  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  40:17  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientDB.ts
+   8:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  14:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  20:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  25:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  30:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  36:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  42:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  44:28  error  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  48:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  53:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  58:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  63:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  68:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  73:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  78:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  83:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientScreenPage.ts
+   3:10  error    'YamlUtil' is defined but never used     @typescript-eslint/no-unused-vars
+   4:10  error    'DbUtil' is defined but never used       @typescript-eslint/no-unused-vars
+  37:15  warning  Unexpected use of page.waitForTimeout()  playwright/no-wait-for-timeout
+  63:15  warning  Unexpected use of page.waitForTimeout()  playwright/no-wait-for-timeout
+  95:15  warning  Unexpected use of page.waitForTimeout()  playwright/no-wait-for-timeout
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\MembersPage.ts
+  103:32  error  Unexpected any. Specify a different type                                @typescript-eslint/no-explicit-any
+  160:47  error  'role' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\RolesPage.ts
+   45:42  warning  Unexpected use of networkidle                                          playwright/no-networkidle
+   80:15  warning  Unexpected use of page.waitForTimeout()                                playwright/no-wait-for-timeout
+  221:13  error    Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  225:13  error    Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  329:31  error    Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  330:33  error    Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  345:19  error    'isVisibleInDb' is assigned a value but never used                     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\UsersPage.ts
+  84:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectCreatePage.ts
+    3:10  error    'YamlUtil' is defined but never used     @typescript-eslint/no-unused-vars
+    4:10  error    'DbUtil' is defined but never used       @typescript-eslint/no-unused-vars
+   25:18  error    'error' is defined but never used        @typescript-eslint/no-unused-vars
+   53:18  error    'error' is defined but never used        @typescript-eslint/no-unused-vars
+  234:15  warning  Unexpected use of page.waitForTimeout()  playwright/no-wait-for-timeout
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectLandingPage.ts
+   1:16  error    'expect' is defined but never used                       @typescript-eslint/no-unused-vars
+   3:10  error    'YamlUtil' is defined but never used                     @typescript-eslint/no-unused-vars
+   4:10  error    'DbUtil' is defined but never used                       @typescript-eslint/no-unused-vars
+  19:15  warning  Unexpected use of page.waitForTimeout()                  playwright/no-wait-for-timeout
+  43:15  warning  Unexpected use of page.waitForTimeout()                  playwright/no-wait-for-timeout
+  48:13  error    'inputLocator' is never reassigned. Use 'const' instead  prefer-const
+  52:15  warning  Unexpected use of page.waitForTimeout()                  playwright/no-wait-for-timeout
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectSummaryPage.ts
+  3:10  error  'YamlUtil' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10  error  'DbUtil' is defined but never used    @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\QuestionBankPage.ts
+  156:23  error  'optionInput' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\SSOPage.ts
+   62:42  warning  Unexpected use of networkidle  playwright/no-networkidle
+  125:18  error    'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\audit\FullPermissionAudit.spec.ts
+    1:16  error    'expect' is defined but never used        @typescript-eslint/no-unused-vars
+   40:5   warning  Test has no assertions                    playwright/expect-expect
+   64:35  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   79:5   warning  Test has no assertions                    playwright/expect-expect
+  120:36  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  120:47  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  122:21  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  139:13  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  145:9   warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  148:78  error    Unnecessary escape character: \/          no-useless-escape
+  148:82  error    Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\auth\loginAllUsers.spec.ts
+  7:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\authentication\loginFunctionality.spec.ts
+    4:10  error    'Env' is defined but never used          @typescript-eslint/no-unused-vars
+    5:10  error    'AuthManager' is defined but never used  @typescript-eslint/no-unused-vars
+   16:5   warning  Test has no assertions                   playwright/expect-expect
+   29:5   warning  Test has no assertions                   playwright/expect-expect
+   35:5   warning  Test has no assertions                   playwright/expect-expect
+   40:5   warning  Test has no assertions                   playwright/expect-expect
+   47:5   warning  Test has no assertions                   playwright/expect-expect
+   53:5   warning  Test has no assertions                   playwright/expect-expect
+   70:9   warning  Test has no assertions                   playwright/expect-expect
+   97:9   warning  Test has no assertions                   playwright/expect-expect
+  105:9   warning  Test has no assertions                   playwright/expect-expect
+  112:9   warning  Test has no assertions                   playwright/expect-expect
+  129:9   warning  Test has no assertions                   playwright/expect-expect
+  140:9   warning  Test has no assertions                   playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\authentication\logout.spec.ts
+    2:10  error    'Page' is defined but never used  @typescript-eslint/no-unused-vars
+   13:9   warning  Test has no assertions            playwright/expect-expect
+   29:9   warning  Test has no assertions            playwright/expect-expect
+   82:9   warning  Test has no assertions            playwright/expect-expect
+  108:9   warning  Test has no assertions            playwright/expect-expect
+  119:9   warning  Test has no assertions            playwright/expect-expect
+  137:9   warning  Test has no assertions            playwright/expect-expect
+  157:22  error    'e' is defined but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\authentication\ssoLogin.spec.ts
+   16:5  warning  Test has no assertions  playwright/expect-expect
+   26:9  warning  Test has no assertions  playwright/expect-expect
+   42:9  warning  Test has no assertions  playwright/expect-expect
+   55:9  warning  Test has no assertions  playwright/expect-expect
+   68:9  warning  Test has no assertions  playwright/expect-expect
+   81:9  warning  Test has no assertions  playwright/expect-expect
+   94:9  warning  Test has no assertions  playwright/expect-expect
+  107:9  warning  Test has no assertions  playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\crossRole\accessControl.spec.ts
+   1:16  error    'expect' is defined but never used          @typescript-eslint/no-unused-vars
+  46:17  warning  Test has no assertions                      playwright/expect-expect
+  52:21  warning  Avoid having conditionals in tests          playwright/no-conditional-in-test
+  52:25  warning  Avoid having conditionals in tests          playwright/no-conditional-in-test
+  53:25  warning  Unexpected use of the `.skip()` annotation  playwright/no-skipped-test
+  61:36  warning  Avoid having conditionals in tests          playwright/no-conditional-in-test
+  68:21  warning  Avoid having conditionals in tests          playwright/no-conditional-in-test
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\crossRole\adminCreates_managerApproves.spec.ts
+   1:16  error    'expect' is defined but never used                      @typescript-eslint/no-unused-vars
+   9:5   warning  Test has no assertions                                  playwright/expect-expect
+  13:13  error    'projectName' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  13:13  error    'projectName' is never reassigned. Use 'const' instead  prefer-const
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\advancedFeatures.spec.ts
+   1:16  error    'expect' is defined but never used                                      @typescript-eslint/no-unused-vars
+   6:5   warning  Test has no assertions                                                  playwright/expect-expect
+  20:5   warning  Test has no assertions                                                  playwright/expect-expect
+  20:58  error    'page' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  34:5   warning  Test has no assertions                                                  playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\auditToExcel.spec.ts
+   13:15  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   35:5   warning  Test has no assertions                    playwright/expect-expect
+   44:29  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   45:50  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   64:28  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   73:35  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   91:36  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   91:47  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   93:21  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  111:13  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  119:9   warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  126:74  error    Unnecessary escape character: \/          no-useless-escape
+  126:78  error    Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\dbCheck.spec.ts
+   5:5   warning  Test has no assertions              playwright/expect-expect
+  17:13  warning  Avoid having conditionals in tests  playwright/no-conditional-in-test
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\dumpDb.spec.ts
+   7:5   warning  Test has no assertions                    playwright/expect-expect
+  26:22  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:9   warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  47:35  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:74  error    Unnecessary escape character: \/          no-useless-escape
+  67:78  error    Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientAdminAccess.spec.ts
+    4:10  error    'UsersPage' is defined but never used                            @typescript-eslint/no-unused-vars
+   21:62  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   22:63  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   28:62  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   29:63  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   35:62  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   74:65  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   75:67  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+   94:74  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  116:65  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  120:77  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  142:73  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  156:66  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  162:66  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  168:66  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  171:5   warning  Test has no assertions                                           playwright/expect-expect
+  182:5   warning  Test has no assertions                                           playwright/expect-expect
+  192:5   warning  Test has no assertions                                           playwright/expect-expect
+  236:68  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  241:68  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  256:65  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+  263:76  warning  Unexpected usage of not.toBeVisible(). Use toBeHidden() instead  playwright/no-useless-not
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientCreate.spec.ts
+  31:5  warning  Test has no assertions  playwright/expect-expect
+  47:5  warning  Test has no assertions  playwright/expect-expect
+  81:5  warning  Test has no assertions  playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientList.spec.ts
+   29:80  error    Unexpected any. Specify a different type                                @typescript-eslint/no-explicit-any
+   39:15  error    'dbCount' is assigned a value but never used                            @typescript-eslint/no-unused-vars
+  142:5   warning  Test has no assertions                                                  playwright/expect-expect
+  147:5   warning  Test has no assertions                                                  playwright/expect-expect
+  167:9   warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  170:13  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  175:5   warning  Test has no assertions                                                  playwright/expect-expect
+  182:9   error    Replace innerText() with toHaveText()                                   playwright/prefer-web-first-assertions
+  192:5   warning  Test has no assertions                                                  playwright/expect-expect
+  207:15  error    'dbProj' is assigned a value but never used                             @typescript-eslint/no-unused-vars
+  208:15  error    'dbUser' is assigned a value but never used                             @typescript-eslint/no-unused-vars
+  212:5   warning  Test has no assertions                                                  playwright/expect-expect
+  214:15  error    'dbRes' is assigned a value but never used                              @typescript-eslint/no-unused-vars
+  225:5   warning  Test has no assertions                                                  playwright/expect-expect
+  225:97  error    'auth' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientScreen.spec.ts
+   32:5   warning  Test has no assertions                    playwright/expect-expect
+   46:70  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   49:13  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   51:23  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+   57:5   warning  Test has no assertions                    playwright/expect-expect
+   58:70  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   70:5   warning  Test has no assertions                    playwright/expect-expect
+   79:5   warning  Test has no assertions                    playwright/expect-expect
+  104:9   warning  Test has no assertions                    playwright/expect-expect
+  114:9   warning  Test has no assertions                    playwright/expect-expect
+  119:9   warning  Test has no assertions                    playwright/expect-expect
+  128:9   warning  Test has no assertions                    playwright/expect-expect
+  139:9   warning  Test has no assertions                    playwright/expect-expect
+  144:9   warning  Test has no assertions                    playwright/expect-expect
+  149:9   warning  Test has no assertions                    playwright/expect-expect
+  154:9   warning  Test has no assertions                    playwright/expect-expect
+  159:9   warning  Test has no assertions                    playwright/expect-expect
+  164:9   warning  Test has no assertions                    playwright/expect-expect
+  169:9   warning  Test has no assertions                    playwright/expect-expect
+  174:9   warning  Test has no assertions                    playwright/expect-expect
+  179:9   warning  Test has no assertions                    playwright/expect-expect
+  184:9   warning  Test has no assertions                    playwright/expect-expect
+  190:9   warning  Test has no assertions                    playwright/expect-expect
+  195:9   warning  Test has no assertions                    playwright/expect-expect
+  201:9   warning  Test has no assertions                    playwright/expect-expect
+  209:38  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  216:19  warning  Unexpected use of page.waitForTimeout()   playwright/no-wait-for-timeout
+  220:9   warning  Test has no assertions                    playwright/expect-expect
+  285:13  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  286:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  287:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  288:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  300:13  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  300:17  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  301:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\members.spec.ts
+   25:23  error    'membersPage' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   35:5   warning  Test has no assertions                             playwright/expect-expect
+   43:15  error    'membersPage2' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   62:5   warning  Test has no assertions                             playwright/expect-expect
+   74:5   warning  Test has no assertions                             playwright/expect-expect
+  119:5   warning  Test has no assertions                             playwright/expect-expect
+  166:5   warning  Test has no assertions                             playwright/expect-expect
+  175:5   warning  Test has no assertions                             playwright/expect-expect
+  192:5   warning  Test has no assertions                             playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\permissionAudit.spec.ts
+   11:15  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   45:30  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   67:32  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   71:31  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   77:17  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   91:21  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   92:51  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   92:51  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   92:51  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+   93:25  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  110:42  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  110:51  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  113:25  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  133:17  warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+  144:9   warning  Avoid having conditionals in tests        playwright/no-conditional-in-test
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\rolesAndPermissions.spec.ts
+    1:16  error    'expect' is defined but never used           @typescript-eslint/no-unused-vars
+    6:9   error    'createdRoleName' is defined but never used  @typescript-eslint/no-unused-vars
+   25:5   warning  Test has no assertions                       playwright/expect-expect
+   43:5   warning  Test has no assertions                       playwright/expect-expect
+   57:5   warning  Test has no assertions                       playwright/expect-expect
+   67:5   warning  Test has no assertions                       playwright/expect-expect
+   81:5   warning  Test has no assertions                       playwright/expect-expect
+  100:5   warning  Test has no assertions                       playwright/expect-expect
+  129:5   warning  Test has no assertions                       playwright/expect-expect
+  147:5   warning  Test has no assertions                       playwright/expect-expect
+  177:5   warning  Test has no assertions                       playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\users.spec.ts
+   46:5  warning  Test has no assertions  playwright/expect-expect
+   67:5  warning  Test has no assertions  playwright/expect-expect
+  108:5  warning  Test has no assertions  playwright/expect-expect
+  140:5  warning  Test has no assertions  playwright/expect-expect
+  170:5  warning  Test has no assertions  playwright/expect-expect
+  179:5  warning  Test has no assertions  playwright/expect-expect
+  202:5  warning  Test has no assertions  playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectCreate.spec.ts
+   46:17  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+   48:21  warning  Avoid calling `expect` conditionally`                     playwright/no-conditional-expect
+   52:21  warning  Avoid calling `expect` conditionally`                     playwright/no-conditional-expect
+   58:13  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+   73:17  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+   75:21  warning  Avoid calling `expect` conditionally`                     playwright/no-conditional-expect
+   79:21  warning  Avoid calling `expect` conditionally`                     playwright/no-conditional-expect
+   85:13  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+  113:5   warning  Test has no assertions                                    playwright/expect-expect
+  157:5   warning  Test has no assertions                                    playwright/expect-expect
+  240:9   warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+  265:5   warning  Test has no assertions                                    playwright/expect-expect
+  287:5   warning  Test has no assertions                                    playwright/expect-expect
+  342:9   warning  Test has no assertions                                    playwright/expect-expect
+  358:9   warning  Test has no assertions                                    playwright/expect-expect
+  380:9   warning  Test has no assertions                                    playwright/expect-expect
+  437:13  error    'dbProjectName' is never reassigned. Use 'const' instead  prefer-const
+  438:29  error    Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  440:9   warning  Test has no assertions                                    playwright/expect-expect
+  488:13  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+  488:34  warning  Unexpected use of the `.skip()` annotation                playwright/no-skipped-test
+  496:13  warning  Avoid having conditionals in tests                        playwright/no-conditional-in-test
+  496:34  warning  Unexpected use of the `.skip()` annotation                playwright/no-skipped-test
+  505:9   warning  Test has no assertions                                    playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectLanding.spec.ts
+   27:96  error    'auth' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+   52:9   error    Replace innerText() with toHaveText()                                   playwright/prefer-web-first-assertions
+   57:9   error    Replace innerText() with toHaveText()                                   playwright/prefer-web-first-assertions
+   84:5   warning  Test has no assertions                                                  playwright/expect-expect
+   90:5   warning  Test has no assertions                                                  playwright/expect-expect
+  113:5   warning  Test has no assertions                                                  playwright/expect-expect
+  141:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  142:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  144:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  157:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  159:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  161:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  164:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  166:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  169:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  184:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  185:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  187:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  199:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  200:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  202:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  213:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  215:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  234:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  236:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  237:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  238:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  239:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  254:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  255:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  265:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  266:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  273:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  276:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  282:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  286:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  292:13  warning  Avoid having conditionals in tests                                      playwright/no-conditional-in-test
+  295:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectSummary.spec.ts
+   11:13  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   24:11  error    'createPage' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   55:5   warning  Test has no assertions                           playwright/expect-expect
+   61:7   error    Replace innerText() with toHaveText()            playwright/prefer-web-first-assertions
+   65:5   warning  Test has no assertions                           playwright/expect-expect
+   69:5   warning  Test has no assertions                           playwright/expect-expect
+   78:7   error    Replace innerText() with toHaveText()            playwright/prefer-web-first-assertions
+   81:5   warning  Test has no assertions                           playwright/expect-expect
+   85:5   warning  Test has no assertions                           playwright/expect-expect
+   89:5   warning  Test has no assertions                           playwright/expect-expect
+   94:5   warning  Test has no assertions                           playwright/expect-expect
+   98:5   warning  Test has no assertions                           playwright/expect-expect
+  102:5   warning  Test has no assertions                           playwright/expect-expect
+  106:5   warning  Test has no assertions                           playwright/expect-expect
+  110:5   warning  Test has no assertions                           playwright/expect-expect
+  116:7   error    Replace innerText() with toHaveText()            playwright/prefer-web-first-assertions
+  121:7   error    Replace innerText() with toHaveText()            playwright/prefer-web-first-assertions
+  124:5   warning  Test has no assertions                           playwright/expect-expect
+  137:19  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  141:7   warning  Avoid having conditionals in tests               playwright/no-conditional-in-test
+  143:9   warning  Avoid calling `expect` conditionally`            playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\fullWorkflow.spec.ts
+   1:16  error    'expect' is defined but never used  @typescript-eslint/no-unused-vars
+  33:5   warning  Test has no assertions              playwright/expect-expect
+  36:25  error    should not have duplicate prefix    playwright/valid-title
+  51:25  error    should not have duplicate prefix    playwright/valid-title
+  65:25  error    should not have duplicate prefix    playwright/valid-title
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\questionBank.spec.ts
+   1:16  error    'expect' is defined but never used  @typescript-eslint/no-unused-vars
+  13:5   warning  Test has no assertions              playwright/expect-expect
+  38:5   warning  Test has no assertions              playwright/expect-expect
+  49:5   warning  Test has no assertions              playwright/expect-expect
+  91:5   warning  Test has no assertions              playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\questionnaireBuilder.spec.ts
+    1:16  error    'expect' is defined but never used  @typescript-eslint/no-unused-vars
+    7:5   warning  Test has no assertions              playwright/expect-expect
+   61:5   warning  Test has no assertions              playwright/expect-expect
+   82:5   warning  Test has no assertions              playwright/expect-expect
+  139:5   warning  Test has no assertions              playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\sectionTab.spec.ts
+  46:5  warning  Test has no assertions  playwright/expect-expect
+  62:5  warning  Test has no assertions  playwright/expect-expect
+  77:5  warning  Test has no assertions  playwright/expect-expect
+  97:5  warning  Test has no assertions  playwright/expect-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\render_flow_img.spec.ts
+   4:1   warning  Test has no assertions                   playwright/expect-expect
+   9:43  warning  Unexpected use of networkidle            playwright/no-networkidle
+  12:11  warning  Unexpected use of page.waitForTimeout()  playwright/no-wait-for-timeout
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\ExcelUtil.ts
+  35:15  error  'actionHeaderRow' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\NetworkManager.ts
+  2:16  error  'Route' is defined but never used    @typescript-eslint/no-unused-vars
+  2:23  error  'Request' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\UserAuditDB.ts
+   8:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  14:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\UserDB.ts
+   8:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  15:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  22:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  27:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  32:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+  38:13  error  'query' is never reassigned. Use 'const' instead  prefer-const
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\actions.util.ts
+   73:38  warning  Unexpected use of networkidle               playwright/no-networkidle
+   80:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+   86:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+   92:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  102:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  112:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  122:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  142:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  152:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  162:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  170:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  181:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  191:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  200:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  208:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  219:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  228:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  241:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  252:13  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  262:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  301:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  369:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  377:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  387:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  394:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  400:11  warning  Unexpected use of page.waitForTimeout()     playwright/no-wait-for-timeout
+  436:11  error    'frame' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\yaml.util.ts
+  47:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Γ£û 412 problems (136 errors, 276 warnings)
+  37 errors and 19 warnings potentially fixable with the `--fix` option.
+

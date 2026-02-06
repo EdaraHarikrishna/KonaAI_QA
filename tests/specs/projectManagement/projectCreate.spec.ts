@@ -434,7 +434,7 @@ test.describe('Project Creation - Functional & UI Test Cases', () => {
     test.describe('DB Test Cases (Connectivity Verified)', () => {
         test.describe.configure({ mode: 'serial' });
 
-        let dbProjectName = `DbTest_${Date.now()}`;
+        const dbProjectName = `DbTest_${Date.now()}`;
         let createdProject: any;
 
         test('DB_00: Setup - Create Project for DB Verification', async ({ auth }) => {

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KonaAi2.0 Framework Structure</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #6366f1;
+            --secondary: #22d3ee;
+            --folder: #fbbf24;
+            --file: #e2e8f0;
+            --ts: #3178c6;
+            --json: #f1e05a;
+            --yml: #cb171e;
+            --md: #a855f7;
+            --border: rgba(255,255,255,0.1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            padding: 40px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative header bar */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        h1 {
+            margin: 0 0 30px 0;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        h1 svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary);
+        }
+
+        .tree {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .item {
+            display: flex;
+            align-items: flex-start;
+            padding: 2px 0;
+            transition: all 0.2s;
+        }
+
+        .item:hover .name {
+            color: var(--text-main);
+            text-shadow: 0 0 8px rgba(255,255,255,0.2);
+        }
+
+        /* Indentation Logic */
+        .indent-1 { padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.05); }
+        .indent-2 { padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.05); }
+        .indent-3 { padding-left: 60px; border-left: 1px solid rgba(255,255,255,0.05); }
+        .indent-4 { padding-left: 80px; border-left: 1px solid rgba(255,255,255,0.05); }
+
+        .icon {
+            margin-right: 8px;
+            width: 16px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .icon.folder { color: var(--folder); }
+        .icon.file { color: var(--file); opacity: 0.7; }
+        .icon.config { color: #f472b6; }
+        
+        .name {
+            color: var(--text-secondary);
+        }
+
+        .name.main {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .desc {
+            color: var(--text-secondary);
+            opacity: 0.5;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag.engine { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+        .tag.data { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .tag.test { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container" id="capture">
+        <h1>
+            <svg viewBox="0 0 24 24"><path d="M22 6H12l-2-2H2v16h20V6zm-2 14H4V6h6l2 2h8v12z"/></svg> 
+            KonaAi2.0 Framework Structure
+        </h1>
+
+        <div class="tree">
+            <!-- ROOT -->
+            <div class="item"><span class="icon folder">📂</span><span class="name main">c:\Users\HariKrishnaEdara\...\KonaAI_2O_Covasant_Application_Automation_Framework</span></div>
+
+            <!-- CONFIG -->
+            <div class="item indent-1"><span class="icon folder">🏗️</span><span class="name main">Configuration & Meta</span></div>
+            <div class="item indent-2"><span class="icon config">⚙️</span><span class="name">.env</span> <span class="desc">(Secrets)</span></div>
+            <div class="item indent-2"><span class="icon config">⚙️</span><span class="name">playwright.config.ts</span> <span class="desc">(The Master Configuration)</span> <span class="tag engine">CORE</span></div>
+            <div class="item indent-2"><span class="icon file">📄</span><span class="name">package.json</span> <span class="desc">(Dependencies)</span></div>
+            <div class="item indent-2"><span class="icon file">📄</span><span class="name">tsconfig.json</span></div>
+            <div class="item indent-2"><span class="icon file">📄</span><span class="name">README.md</span></div>
+
+            <!-- TESTS FOLDER -->
+            <div class="item indent-1"><span class="icon folder">📂</span><span class="name main">tests/</span> <span class="desc">(The Core Automation)</span></div>
+
+            <!-- CORE ENGINE -->
+            <div class="item indent-2"><span class="icon folder">⚙️</span><span class="name main">core/</span> <span class="tag engine">ENGINE</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">AuthManager.ts</span> <span class="desc">(RBAC & Login Logic)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">BasePage.ts</span> <span class="desc">(Parent Class)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">SelfHealingEngine.ts</span> <span class="desc">(AI Selector Repair)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">fixtures.ts</span> <span class="desc">(Dependency Injection)</span></div>
+
+            <!-- UTILS -->
+            <div class="item indent-2"><span class="icon folder">🛠️</span><span class="name main">utils/</span> <span class="tag engine">HELPERS</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">actions.util.ts</span> <span class="desc">(The "Guard" Wrapper)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">LocatorMapper.ts</span> <span class="desc">(Healing Algorithm)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">logger.util.ts</span> <span class="desc">(Log Scribe)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">DbUtil.ts</span> <span class="desc">(SQL Helper)</span></div>
+
+            <!-- PAGE OBJECTS -->
+            <div class="item indent-2"><span class="icon folder">🧠</span><span class="name main">pages/</span> <span class="tag engine">POM</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">LoginPage.ts</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">Organisation/</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">RolesPage.ts</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">UsersPage.ts</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">ProjectManagement/</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">ProjectCreatePage.ts</span></div>
+
+            <!-- LOCATORS -->
+            <div class="item indent-2"><span class="icon folder">🗄️</span><span class="name main">locators/</span> <span class="tag data">YAML</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">loginPage.yml</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">projectManagement/</span></div>
+
+            <!-- TEST DATA -->
+            <div class="item indent-2"><span class="icon folder">💾</span><span class="name main">data/</span> <span class="tag data">JSON</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">authData.json</span> <span class="desc">(Credentials)</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">projectTestData.json</span></div>
+            <div class="item indent-3"><span class="icon file">📄</span><span class="name">dbQueries.yml</span></div>
+
+            <!-- SPECS -->
+            <div class="item indent-2"><span class="icon folder">📝</span><span class="name main">specs/</span> <span class="tag test">TESTS</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">authentication/</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">loginFunctionality.spec.ts</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">projectManagement/</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">projectCreate.spec.ts</span></div>
+            <div class="item indent-3"><span class="icon folder">📂</span><span class="name">questionnaireBuilder/</span></div>
+            <div class="item indent-4"><span class="icon file">📄</span><span class="name">fullWorkflow.spec.ts</span></div>
+
+            <!-- REPORTS -->
+            <div class="item indent-2"><span class="icon folder">📊</span><span class="name main">reports/ & logs/</span> <span class="desc">(Artifacts)</span></div>
+
+        </div>
+    </div>
+</body>
+</html>

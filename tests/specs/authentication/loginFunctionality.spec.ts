@@ -1,7 +1,6 @@
 import { test, expect } from '../../core/fixtures';
 import { LoginPage } from '../../pages/LoginPage';
 import { UserDB } from '../../utils/UserDB';
-import { Env } from '../../../config/env.util';
 import { AuthManager } from '../../core/AuthManager';
 import * as authData from '../../data/authData.json';
 

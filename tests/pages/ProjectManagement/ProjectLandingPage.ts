@@ -45,7 +45,7 @@ export class ProjectLandingPage extends BasePage {
 
     async applyFilter(type: 'module' | 'status', value: string) {
         await this.actions.click(this.locators.filters.trigger, 'Filters Button');
-        let inputLocator = type === 'module' ? this.locators.filters.moduleDropdown : this.locators.filters.statusDropdown;
+        const inputLocator = type === 'module' ? this.locators.filters.moduleDropdown : this.locators.filters.statusDropdown;
         await this.page.locator(inputLocator).click();
         await this.page.getByText(value).click();
         await this.actions.click(this.locators.filters.applyBtn, 'Apply Filter');

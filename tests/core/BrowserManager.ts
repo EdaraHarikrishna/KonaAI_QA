@@ -1,15 +1,15 @@
-import { Browser, BrowserContext, Page } from '@playwright/test';
+import { Browser, BrowserContext, Page, BrowserContextOptions } from '@playwright/test';
 
 export class BrowserManager {
   static async createContext(browser: Browser, storageState?: string): Promise<BrowserContext> {
-    const options: any = {
+    const options: BrowserContextOptions = {
       viewport: null,
     };
-    
+
     if (storageState) {
       options.storageState = storageState;
     }
-    
+
     const context = await browser.newContext(options);
     return context;
   }

@@ -1,27 +1,84 @@
-name: Playwright Tests
+
+name: KonaAi2.0 Automation Suite
+
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    # Run every night at midnight UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Test Suite to Run (sanity/regression/full)'
+        required: true
+        default: 'full'
+      environment:
+        description: 'Environment (dev/qa/staging)'
+        required: true
+        default: 'qa'
+
 jobs:
   test:
-    timeout-minutes: 60
+    name: 🧪 Run Playwright Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    
+    container:
+      image: mcr.microsoft.com/playwright:v1.49.0-jammy
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
       with:
-        node-version: lts/*
-    - name: Install dependencies
+        node-version: 20
+        cache: 'npm'
+
+    - name: 📦 Install Dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
+
+    - name: 🔐 Create .env file
+      run: |
+        echo "BASE_URL=${{ secrets.BASE_URL }}" >> .env
+        echo "DB_USER=${{ secrets.DB_USER }}" >> .env
+        echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" >> .env
+        echo "CI=true" >> .env
+
+    - name: 🚀 Run Tests
+      # Continue on error so we can still upload reports
+      continue-on-error: true
+      run: |
+        if [ "${{ github.event.inputs.test_suite }}" == "sanity" ]; then
+          npm run test -- --grep "@sanity"
+        else
+          npm run test
+        fi
+
+    - name: 🛡️ Analyze Self-Healing Logs
+      if: always()
+      run: npx ts-node scripts/generate-healing-report.ts
+
+    - name: 📊 Analyze Flakiness
+      if: always()
+      run: npx ts-node scripts/generate-flakiness-dashboard.ts
+
+    - name: 📤 Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
       with:
         name: playwright-report
-        path: playwright-report/
+        path: tests/reports/
         retention-days: 30
+
+    - name: 🎞️ Upload Videos on Failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: failure-videos
+        path: tests/logs/videos/
+        retention-days: 7

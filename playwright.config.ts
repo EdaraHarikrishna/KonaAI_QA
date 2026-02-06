@@ -13,8 +13,12 @@ export default defineConfig({
   expect: {
     // 3000ms as per previous WaitTime.apiResponse
     timeout: 3000,
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.05, // Allow 5% pixel difference (good for cross-browser generic tests)
+    },
   },
-  fullyParallel: false,
+  snapshotDir: './tests/snapshots',
+  fullyParallel: true, // Future-proof: Tests must be independent
   forbidOnly: !!process.env.CI,
 
   // Retry Configuration for Self-Healing
@@ -24,17 +28,18 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 1,  // 1 retry for self-healing
 
   // Workers Configuration
-  // CI: 1 worker (for stability)
-  // Local: 6 workers (for parallel execution as requested)
-  workers: 6,
+  // CI: 4 workers (balanced)
+  // Local: 50% of CPU cores (safer than hardcoded 6)
+  workers: process.env.CI ? 4 : undefined,
   reporter: [
-    ['html', { outputFolder: 'tests/reports', open: 'never', title: 'KonaAi 2.0 Automation Report' }],
+    ['html', { outputFolder: 'tests/reports', open: 'never', title: 'KonaAi2.0 Covasant Application Automation Framework' }],
     ['json', { outputFile: 'tests/reports/summary.json' }],
-    ['list']
+    ['list'],
+    ['./tests/reporters/AutoApiReporter.ts']
   ],
   use: {
     baseURL: process.env.BASE_URL || 'https://konaai-dev.mykonaai.com',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure', // Better for debugging
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     viewport: null,

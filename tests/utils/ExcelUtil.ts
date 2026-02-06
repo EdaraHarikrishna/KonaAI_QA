@@ -24,6 +24,7 @@ export class ExcelUtil {
         const sheet = workbook.Sheets[sheetName];
 
         // Convert to JSON with array of arrays to handle headers manually
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const data: any[][] = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
         if (data.length < 3) {
@@ -75,6 +76,7 @@ export class ExcelUtil {
                 const deleteVal = row[c + 3];
 
                 // Normalize '1' / '0' / 'No Access'
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const parseVal = (val: any) => {
                     if (val === 1 || val === '1' || val === true) return 1;
                     return 0;

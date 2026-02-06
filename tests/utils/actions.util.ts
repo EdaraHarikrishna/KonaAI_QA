@@ -1,9 +1,9 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { WaitTime } from './waitTime.util';
+import { WaitTime } from '@utils/waitTime.util';
 import { Logger } from 'winston';
 
 export interface Healer {
-  heal(failedSelector: string, description: string): Promise<string | null>;
+  heal(failedSelector: string, description: string, error?: Error): Promise<string | null>;
 }
 
 /**
@@ -46,19 +46,26 @@ export class Actions {
     } catch (error) {
       // Check if healing is applicable
       const isStringOrEmpty = typeof locator === 'string' || locator === null || locator === undefined;
+      const errorMessage = error instanceof Error ? error.message : String(error);
 
-      if (this.healer && isStringOrEmpty) {
+      // Only trigger healing for specific errors (Timeout, visibility, selector issues)
+      const isHealable = errorMessage.includes('Timeout') ||
+        errorMessage.includes('visible') ||
+        errorMessage.includes('selector') ||
+        errorMessage.includes('Target closed');
+
+      if (this.healer && isStringOrEmpty && isHealable) {
         const brokenLocator = (locator as string) || ''; // Use empty string for nulls
         this.logger.warn(`⚠️ Action failed on '${description}'. Attempting Self-Healing...`);
 
-        const newSelector = await this.healer.heal(brokenLocator, description);
+        const newSelector = await this.healer.heal(brokenLocator, description, error as Error);
 
         if (newSelector) {
           this.logger.info(`✅ Healing successful! Retrying action with new selector: ${newSelector}`);
           return await action(newSelector);
         } else {
-          this.logger.error(`❌ Self-Healing failed for '${description}'.`);
-          this.logger.error(`This step XPath is not working, and the XPath is also not there (could not auto-discover). Check manually.`);
+          this.logger.error(`❌ Self-Healing failed for '${description}'. locator: [${brokenLocator}]`);
+          this.logger.error(`Possible fix: Check if the element exists in DOM or run 'npm run test:debug' to inspect.`);
         }
       }
       throw error;
@@ -99,7 +106,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.click();
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully clicked: ${description}`);
   }
@@ -109,7 +115,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.dblclick();
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully double clicked: ${description}`);
   }
@@ -119,7 +124,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.click({ button: 'right' });
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully right clicked: ${description}`);
   }
@@ -139,7 +143,6 @@ export class Actions {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.clear();
       await element.fill(value);
-      await this.page.waitForTimeout(WaitTime.validation);
     }, locator, description);
     this.logger.info(`Successfully filled: ${description}`);
   }
@@ -149,7 +152,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.pressSequentially(text, { delay }); // Updated to pressSequentially for newer Playwright
-      await this.page.waitForTimeout(WaitTime.validation);
     }, locator, description);
     this.logger.info(`Successfully typed in: ${description}`);
   }
@@ -159,7 +161,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.clear();
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully cleared: ${description}`);
   }
@@ -167,7 +168,6 @@ export class Actions {
   async pressKey(key: string, description: string = ''): Promise<void> {
     this.logger.info(`Pressing key: ${key} ${description}`);
     await this.page.keyboard.press(key);
-    await this.page.waitForTimeout(WaitTime.interaction);
   }
 
   async pressKeys(keys: string[], description: string = ''): Promise<void> {
@@ -178,7 +178,6 @@ export class Actions {
     for (const key of keys.reverse()) {
       await this.page.keyboard.up(key);
     }
-    await this.page.waitForTimeout(WaitTime.interaction);
   }
 
   // ==================== DROPDOWN/SELECT ACTIONS ====================
@@ -188,24 +187,25 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.selectOption({ value });
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully selected: ${value}`);
   }
 
   async selectByLabel(locator: string | Locator, label: string, description: string): Promise<void> {
     this.logger.info(`Selecting by label in ${description}: ${label}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await element.selectOption({ label });
-    await this.page.waitForTimeout(WaitTime.interaction);
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await element.selectOption({ label });
+    }, locator, description);
     this.logger.info(`Successfully selected: ${label}`);
   }
 
   async selectByIndex(locator: string | Locator, index: number, description: string): Promise<void> {
     this.logger.info(`Selecting by index in ${description}: ${index}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await element.selectOption({ index });
-    await this.page.waitForTimeout(WaitTime.interaction);
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await element.selectOption({ index });
+    }, locator, description);
     this.logger.info(`Successfully selected index: ${index}`);
   }
 
@@ -216,29 +216,30 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.check();
-      await this.page.waitForTimeout(WaitTime.interaction);
     }, locator, description);
     this.logger.info(`Successfully checked: ${description}`);
   }
 
   async uncheck(locator: string | Locator, description: string): Promise<void> {
     this.logger.info(`Unchecking: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await element.uncheck();
-    await this.page.waitForTimeout(WaitTime.interaction);
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await element.uncheck();
+    }, locator, description);
     this.logger.info(`Successfully unchecked: ${description}`);
   }
 
   async toggleCheckbox(locator: string | Locator, description: string): Promise<void> {
     this.logger.info(`Toggling checkbox: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    const isChecked = await element.isChecked();
-    if (isChecked) {
-      await element.uncheck();
-    } else {
-      await element.check();
-    }
-    await this.page.waitForTimeout(WaitTime.interaction);
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      const isChecked = await element.isChecked();
+      if (isChecked) {
+        await element.uncheck();
+      } else {
+        await element.check();
+      }
+    }, locator, description);
     this.logger.info(`Successfully toggled: ${description}`);
   }
 
@@ -249,7 +250,6 @@ export class Actions {
     await this.executeWithHeal(async (loc) => {
       const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
       await element.hover();
-      await this.page.waitForTimeout(WaitTime.animation);
     }, locator, description);
     this.logger.info(`Successfully hovered: ${description}`);
   }
@@ -259,7 +259,6 @@ export class Actions {
     const source = typeof sourceLocator === 'string' ? this.page.locator(sourceLocator) : sourceLocator;
     const target = typeof targetLocator === 'string' ? this.page.locator(targetLocator) : targetLocator;
     await source.dragTo(target);
-    await this.page.waitForTimeout(WaitTime.interaction);
     this.logger.info(`Successfully dragged and dropped: ${description}`);
   }
 
@@ -276,23 +275,29 @@ export class Actions {
 
   async waitForHidden(locator: string | Locator, description: string, timeout: number = WaitTime.pageLoad): Promise<void> {
     this.logger.info(`Waiting for hidden: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await element.waitFor({ state: 'hidden', timeout });
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await element.waitFor({ state: 'hidden', timeout });
+    }, locator, description);
     this.logger.info(`Element hidden: ${description}`);
   }
 
   async waitForEnabled(locator: string | Locator, description: string, timeout: number = WaitTime.pageLoad): Promise<void> {
     this.logger.info(`Waiting for enabled: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await element.waitFor({ state: 'attached', timeout });
-    await expect(element).toBeEnabled({ timeout });
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await element.waitFor({ state: 'attached', timeout });
+      await expect(element).toBeEnabled({ timeout });
+    }, locator, description);
     this.logger.info(`Element enabled: ${description}`);
   }
 
   async waitForText(locator: string | Locator, text: string, description: string, timeout: number = WaitTime.pageLoad): Promise<void> {
     this.logger.info(`Waiting for text "${text}" in: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    await expect(element).toContainText(text, { timeout });
+    await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      await expect(element).toContainText(text, { timeout });
+    }, locator, description);
     this.logger.info(`Text found: ${description}`);
   }
 
@@ -315,26 +320,32 @@ export class Actions {
 
   async getValue(locator: string | Locator, description: string = ''): Promise<string> {
     this.logger.info(`Getting value from: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    const value = await element.inputValue();
-    this.logger.info(`Retrieved value: "${value}"`);
-    return value;
+    return await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      const value = await element.inputValue();
+      this.logger.info(`Retrieved value: "${value}"`);
+      return value;
+    }, locator, description);
   }
 
   async getAttribute(locator: string | Locator, attribute: string, description: string = ''): Promise<string | null> {
     this.logger.info(`Getting attribute "${attribute}" from: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    const value = await element.getAttribute(attribute);
-    this.logger.info(`Retrieved attribute: "${value}"`);
-    return value;
+    return await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      const value = await element.getAttribute(attribute);
+      this.logger.info(`Retrieved attribute: "${value}"`);
+      return value;
+    }, locator, description);
   }
 
   async getCount(locator: string | Locator, description: string = ''): Promise<number> {
     this.logger.info(`Getting count of: ${description}`);
-    const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
-    const count = await element.count();
-    this.logger.info(`Count: ${count}`);
-    return count;
+    return await this.executeWithHeal(async (loc) => {
+      const element = typeof loc === 'string' ? this.page.locator(loc) : loc;
+      const count = await element.count();
+      this.logger.info(`Count: ${count}`);
+      return count;
+    }, locator, description);
   }
 
   // ==================== VERIFICATION ACTIONS ====================
@@ -384,20 +395,17 @@ export class Actions {
     this.logger.info(`Scrolling to: ${description}`);
     const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
     await element.scrollIntoViewIfNeeded();
-    await this.page.waitForTimeout(WaitTime.animation);
     this.logger.info(`Scrolled to: ${description}`);
   }
 
   async scrollToTop(): Promise<void> {
     this.logger.info('Scrolling to top');
     await this.page.evaluate(() => window.scrollTo(0, 0));
-    await this.page.waitForTimeout(WaitTime.animation);
   }
 
   async scrollToBottom(): Promise<void> {
     this.logger.info('Scrolling to bottom');
     await this.page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await this.page.waitForTimeout(WaitTime.animation);
   }
 
   // ==================== ALERT/DIALOG ACTIONS ====================
@@ -450,5 +458,18 @@ export class Actions {
     const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
     await element.screenshot({ path: fileName });
     this.logger.info(`Element screenshot saved: ${fileName}`);
+  }
+
+  // ==================== VISUAL REGRESSION ACTIONS ====================
+
+  async verifyVisual(snapshotName: string, locator?: string | Locator): Promise<void> {
+    this.logger.info(`Performing visual check: ${snapshotName}`);
+    if (locator) {
+      const element = typeof locator === 'string' ? this.page.locator(locator) : locator;
+      await expect(element).toHaveScreenshot(snapshotName);
+    } else {
+      await expect(this.page).toHaveScreenshot(snapshotName);
+    }
+    this.logger.info(`Visual check passed: ${snapshotName}`);
   }
 }

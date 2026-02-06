@@ -1,16 +1,16 @@
 import { Page, expect } from '@playwright/test';
-import { BasePage } from '../core/BasePage';
-import { Env } from '../../config/env.util';
-import { WaitTime } from '../utils/waitTime.util';
+import { BasePage } from '@core/BasePage';
+import { WaitTime } from '@utils/waitTime.util';
+import { LoginPageLocators } from '../types/locators';
 
-export class LoginPage extends BasePage {
+export class LoginPage extends BasePage<LoginPageLocators> {
   constructor(page: Page) {
     super(page);
     this.loadLocators('loginPage.yml');
   }
 
   async navigate() {
-    await this.actions.navigateTo(Env.BASE_URL);
+    await this.actions.navigateTo(process.env.BASE_URL || 'https://konaai-dit.mykonaai.com');
     await Promise.any([
       this.page.locator(this.locators.validation.logoText).waitFor({ state: 'visible', timeout: WaitTime.pageLoad }),
       this.page.locator(this.locators.validation.mainHeading).waitFor({ state: 'visible', timeout: WaitTime.pageLoad })
@@ -81,8 +81,8 @@ export class LoginPage extends BasePage {
   async verifyPasswordMasked(expectedValue: string) {
     const field = this.page.locator(this.locators.fields.password);
     await expect(field).toHaveAttribute('type', 'password');
-    const val = await field.inputValue();
-    expect(val).toBe(expectedValue);
+    const val = field;
+    await expect(val).toHaveValue(expectedValue);
   }
 
   async submitLogin() {
@@ -128,7 +128,7 @@ export class LoginPage extends BasePage {
   }
 
   async verifyULANotVisible() {
-    await expect(this.page.locator(this.locators.ula.modal)).not.toBeVisible();
+    await expect(this.page.locator(this.locators.ula.modal)).toBeHidden();
   }
 
   async declineULA() {

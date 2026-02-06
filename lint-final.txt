@@ -1,0 +1,219 @@
+﻿
+> konaai-covasant-application-automation@1.0.1 lint
+> eslint tests playwright.config.ts
+
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\playwright.config.ts
+  1:24  error  'devices' is defined but never used  @typescript-eslint/no-unused-vars
+  2:13  error  'path' is defined but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\AuthManager.ts
+  1:16  error  'BrowserContext' is defined but never used  @typescript-eslint/no-unused-vars
+  5:13  error  'fs' is defined but never used              @typescript-eslint/no-unused-vars
+  6:13  error  'path' is defined but never used            @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\SelfHealingEngine.ts
+    1:16  error  'Locator' is defined but never used                                    @typescript-eslint/no-unused-vars
+  111:47  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  176:12  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  192:33  error  'old' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  250:13  error  'base64Image' is assigned a value but never used                       @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\core\fixtures.ts
+  25:46  error  Unnecessary escape character: \/                                                no-useless-escape
+  47:33  error  'customLogger' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  67:18  error  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\global-setup.ts
+  3:28  error  'config' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientCreatePage.ts
+   3:10  error  'YamlUtil' is defined but never used                                                                                                                                @typescript-eslint/no-unused-vars
+   4:10  error  'DbUtil' is defined but never used                                                                                                                                  @typescript-eslint/no-unused-vars
+  25:32  error  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  40:17  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientDB.ts
+  44:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\ClientScreenPage.ts
+  3:10  error  'YamlUtil' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10  error  'DbUtil' is defined but never used    @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\MembersPage.ts
+  103:32  error  Unexpected any. Specify a different type                                @typescript-eslint/no-explicit-any
+  160:47  error  'role' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\RolesPage.ts
+  221:13  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  225:13  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  329:31  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  330:33  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  345:19  error  'isVisibleInDb' is assigned a value but never used                     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\Organisation\UsersPage.ts
+  84:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectCreatePage.ts
+   3:10  error  'YamlUtil' is defined but never used  @typescript-eslint/no-unused-vars
+   4:10  error  'DbUtil' is defined but never used    @typescript-eslint/no-unused-vars
+  25:18  error  'error' is defined but never used     @typescript-eslint/no-unused-vars
+  53:18  error  'error' is defined but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectLandingPage.ts
+  1:16  error  'expect' is defined but never used    @typescript-eslint/no-unused-vars
+  3:10  error  'YamlUtil' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10  error  'DbUtil' is defined but never used    @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\ProjectManagement\ProjectSummaryPage.ts
+  3:10  error  'YamlUtil' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10  error  'DbUtil' is defined but never used    @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\QuestionBankPage.ts
+  156:23  error  'optionInput' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\pages\SSOPage.ts
+  125:18  error  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\audit\FullPermissionAudit.spec.ts
+    1:16  error  'expect' is defined but never used        @typescript-eslint/no-unused-vars
+   64:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  148:78  error  Unnecessary escape character: \/          no-useless-escape
+  148:82  error  Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\auth\loginAllUsers.spec.ts
+  7:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\authentication\loginFunctionality.spec.ts
+  4:10  error  'Env' is defined but never used          @typescript-eslint/no-unused-vars
+  5:10  error  'AuthManager' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\authentication\logout.spec.ts
+    2:10  error  'Page' is defined but never used  @typescript-eslint/no-unused-vars
+  157:22  error  'e' is defined but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\crossRole\accessControl.spec.ts
+   1:16  error    'expect' is defined but never used          @typescript-eslint/no-unused-vars
+  53:25  warning  Unexpected use of the `.skip()` annotation  playwright/no-skipped-test
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\crossRole\adminCreates_managerApproves.spec.ts
+   1:16  error  'expect' is defined but never used                @typescript-eslint/no-unused-vars
+  13:15  error  'projectName' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\advancedFeatures.spec.ts
+   1:16  error  'expect' is defined but never used                                      @typescript-eslint/no-unused-vars
+  20:58  error  'page' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\auditToExcel.spec.ts
+   13:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   44:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   45:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   64:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   73:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  126:74  error  Unnecessary escape character: \/          no-useless-escape
+  126:78  error  Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\debug\dumpDb.spec.ts
+  26:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  47:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:74  error  Unnecessary escape character: \/          no-useless-escape
+  67:78  error  Unnecessary escape character: \[          no-useless-escape
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientAdminAccess.spec.ts
+  4:10  error  'UsersPage' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientList.spec.ts
+   29:80  error    Unexpected any. Specify a different type                                @typescript-eslint/no-explicit-any
+   39:15  error    'dbCount' is assigned a value but never used                            @typescript-eslint/no-unused-vars
+  170:13  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  207:15  error    'dbProj' is assigned a value but never used                             @typescript-eslint/no-unused-vars
+  208:15  error    'dbUser' is assigned a value but never used                             @typescript-eslint/no-unused-vars
+  214:15  error    'dbRes' is assigned a value but never used                              @typescript-eslint/no-unused-vars
+  225:97  error    'auth' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\clientScreen.spec.ts
+   46:70  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   51:23  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+   58:70  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:38  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  286:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  287:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  288:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+  301:17  warning  Avoid calling `expect` conditionally`     playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\members.spec.ts
+  25:23  error  'membersPage' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  43:15  error  'membersPage2' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\permissionAudit.spec.ts
+  11:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  71:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\organisation\rolesAndPermissions.spec.ts
+  1:16  error  'expect' is defined but never used           @typescript-eslint/no-unused-vars
+  6:9   error  'createdRoleName' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectCreate.spec.ts
+   48:21  warning  Avoid calling `expect` conditionally`       playwright/no-conditional-expect
+   52:21  warning  Avoid calling `expect` conditionally`       playwright/no-conditional-expect
+   75:21  warning  Avoid calling `expect` conditionally`       playwright/no-conditional-expect
+   79:21  warning  Avoid calling `expect` conditionally`       playwright/no-conditional-expect
+  438:29  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  488:34  warning  Unexpected use of the `.skip()` annotation  playwright/no-skipped-test
+  496:34  warning  Unexpected use of the `.skip()` annotation  playwright/no-skipped-test
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectLanding.spec.ts
+   27:96  error    'auth' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  142:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  144:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  159:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  161:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  166:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  169:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  185:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  187:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  200:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  202:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  215:23  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  236:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  237:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  238:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  239:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  255:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  266:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  276:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  286:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+  295:17  warning  Avoid calling `expect` conditionally`                                   playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\projectManagement\projectSummary.spec.ts
+   11:13  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   24:11  error    'createPage' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  137:19  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  143:9   warning  Avoid calling `expect` conditionally`            playwright/no-conditional-expect
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\fullWorkflow.spec.ts
+  1:16  error  'expect' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\questionBank.spec.ts
+  1:16  error  'expect' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\specs\questionnaireBuilder\questionnaireBuilder.spec.ts
+  1:16  error  'expect' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\ExcelUtil.ts
+  35:15  error  'actionHeaderRow' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\NetworkManager.ts
+  2:16  error  'Route' is defined but never used    @typescript-eslint/no-unused-vars
+  2:23  error  'Request' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\actions.util.ts
+  436:11  error  'frame' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\HariKrishnaEdara\Documents\KonaAI_2O_Covasant_Application_Automation_Framework\tests\utils\yaml.util.ts
+  47:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Γ£û 130 problems (96 errors, 34 warnings)
+

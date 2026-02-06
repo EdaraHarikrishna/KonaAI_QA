@@ -1,0 +1,107 @@
+API Execution Log for: loginFunctionality.spec.ts
+Timestamp: 2026-02-05T10:57:42.076Z
+Total Requests: 4
+=================================================
+
+Request #1: GET https://konaai-sit.mykonaai.com/
+Status: 200
+Request Headers: {
+  "accept-language": "en-US",
+  "upgrade-insecure-requests": "1",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": "\"Windows\""
+}
+Response Info: 200 
+-------------------------------------------------
+
+Request #2: GET https://konaai-sit.mykonaai.com/assets/msal-configuration.json
+Status: 200
+Request Headers: {
+  "sec-ch-ua-platform": "\"Windows\"",
+  "referer": "https://konaai-sit.mykonaai.com/",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+  "accept-language": "en-US",
+  "sec-ch-ua-mobile": "?0"
+}
+Response Info: 200 
+Response Body: {
+  "msal": {
+    "auth": {
+      "clientId": "YOUR_CLIENT_ID",
+      "authority": "https://login.microsoftonline.com/YOUR_TENANT_ID",
+      "redirectUri": "/localhost:4200/ad-auth",
+      "postLogoutRedirectUri": "/login"
+    },
+    "cache": {
+      "cacheLocation": "localStorage"
+    },
+    "system": {
+      "allowPlatformBroker": false
+    }
+  },
+  "guard": {
+    "interactionType": "redirect",
+    "authRequest": {
+      "scopes": [
+        "user.read"
+      ]
+    },
+    "loginFailedRoute": "/login-failed"
+  },
+  "interceptor": {
+    "interactionType": "redirect",
+    "protectedResourceMap": [
+      [
+        "https://graph.microsoft.com/v1.0/me",
+        [
+          "user.read"
+        ]
+      ]
+    ]
+  }
+}
+-------------------------------------------------
+
+Request #3: GET https://konaai-sit.mykonaai.com/assets/app-config.json
+Status: 200
+Request Headers: {
+  "sec-ch-ua-platform": "\"Windows\"",
+  "referer": "https://konaai-sit.mykonaai.com/",
+  "x-correlation-id": "1a79009a-0454-4eb9-aec7-1fa4d2c24322",
+  "accept-language": "en-US",
+  "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+  "sec-ch-ua-mobile": "?0",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+  "accept": "application/json, text/plain, */*"
+}
+Response Info: 200 
+Response Body: {
+  "apiBaseUrl": "https://konaai-sit.mykonaai.com/api",
+  "ODataUrl": "https://konaai-sit.mykonaai.com/api/v1",
+  "reportUrl": "https://konaai-sit.mykonaai.com/api/api/report",
+  "authUrl": "https://konaai-sit.mykonaai.com/api/auth",
+  "DataManagement": "https://konaai-sit.mykonaai.com/datamanagement/",
+  "ProjectManagement": "https://konaai-sit.mykonaai.com/projectmanagement/",
+  "CaseManagement": "https://konaai-sit.mykonaai.com/casemanagement"
+}
+-------------------------------------------------
+
+Request #4: GET https://konaai-sit.mykonaai.com/assets/i18n/en.json
+Status: 200
+Request Headers: {
+  "sec-ch-ua-platform": "\"Windows\"",
+  "referer": "https://konaai-sit.mykonaai.com/login",
+  "x-correlation-id": "e4ee2648-ab9e-4a82-b61d-d65840c4742d",
+  "accept-language": "en-US",
+  "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+  "sec-ch-ua-mobile": "?0",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+  "accept": "application/json, text/plain, */*"
+}
+Response Info: 200 
+Response Body: [Too Large]
+-------------------------------------------------
+

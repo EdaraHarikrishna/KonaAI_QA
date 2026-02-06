@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework Structure</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+        body {
+            background-color: #1e1e1e; /* VS Code-like dark background */
+            color: #d4d4d4;
+            font-family: 'Fira Code', monospace;
+            padding: 40px;
+            display: inline-block; /* Shrink fit to content */
+        }
+
+        .tree-container {
+            background-color: #252526;
+            border-radius: 8px;
+            padding: 20px 40px 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #3e3e42;
+        }
+
+        .tree-line {
+            line-height: 1.8;
+            white-space: pre;
+        }
+
+        .folder { color: #dcb67a; font-weight: 500; } /* Yellowish for folders */
+        .file { color: #9cdcfe; } /* Blueish for files */
+        .comment { color: #6a9955; font-style: italic; margin-left: 15px; } /* Green for comments */
+        .muted { color: #858585; } /* Tree lines */
+        
+        i {
+            margin-right: 8px;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .icon-folder { color: #dcb67a; }
+        .icon-ts { color: #3178c6; }
+        .icon-yml { color: #cbcb41; }
+        .icon-json { color: #f1e05a; }
+    </style>
+</head>
+<body>
+
+<div class="tree-container" id="capture-area">
+    <div class="tree-line"><span class="folder"><i class="fas fa-folder-open icon-folder"></i>root</span></div>
+    
+    <div class="tree-line"><span class="muted">├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>config/</span></div>
+    <div class="tree-line"><span class="muted">│   └──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>env.util.ts</span> <span class="comment"># Centralized ENV loader</span></div>
+
+    <div class="tree-line"><span class="muted">├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>tests/</span></div>
+    
+    <!-- Core -->
+    <div class="tree-line"><span class="muted">│   ├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>core/</span></div>
+    <div class="tree-line"><span class="muted">│   │   ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>BasePage.ts</span> <span class="comment"># Auto-wiring of Locators & Healers</span></div>
+    <div class="tree-line"><span class="muted">│   │   ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>SelfHealingEngine.ts</span> <span class="comment"># The "Bot" that fixes tests</span></div>
+    <div class="tree-line"><span class="muted">│   │   ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>ModulePermissions.ts</span> <span class="comment"># RBAC Logic</span></div>
+    <div class="tree-line"><span class="muted">│   │   ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>AuthManager.ts</span> <span class="comment"># Role-based Login</span></div>
+    <div class="tree-line"><span class="muted">│   │   └──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>BrowserManager.ts</span> <span class="comment"># Context Factory</span></div>
+    
+    <!-- Locators -->
+    <div class="tree-line"><span class="muted">│   ├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>locators/</span> <span class="comment"># 📂 All Selectors live here</span></div>
+    <div class="tree-line"><span class="muted">│   │   ├──</span> <span class="file"><i class="fas fa-file-code icon-yml"></i>common.yml</span></div>
+    <div class="tree-line"><span class="muted">│   │   └──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>modules/</span></div>
+    <div class="tree-line"><span class="muted">│   │       └──</span> <span class="file"><i class="fas fa-file-code icon-yml"></i>projectCreate.yml</span></div>
+
+    <!-- Pages -->
+    <div class="tree-line"><span class="muted">│   ├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>pages/</span> <span class="comment"># 📂 POM Classes</span></div>
+    <div class="tree-line"><span class="muted">│   │   └──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>modules/</span></div>
+    <div class="tree-line"><span class="muted">│   │       └──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>ProjectCreatePage.ts</span></div>
+
+    <!-- Specs -->
+    <div class="tree-line"><span class="muted">│   ├──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>specs/</span> <span class="comment"># 📂 Test Files</span></div>
+    <div class="tree-line"><span class="muted">│   │   └──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>modules/</span></div>
+    <div class="tree-line"><span class="muted">│   │       └──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>project_workflow.spec.ts</span></div>
+
+    <!-- Utils -->
+    <div class="tree-line"><span class="muted">│   └──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>utils/</span></div>
+    <div class="tree-line"><span class="muted">│       ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>actions.util.ts</span> <span class="comment"># Smart Actions Wrapper</span></div>
+    <div class="tree-line"><span class="muted">│       ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>yaml.util.ts</span> <span class="comment"># YAML I/O</span></div>
+    <div class="tree-line"><span class="muted">│       ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>logger.util.ts</span> <span class="comment"># Structured Logging</span></div>
+    <div class="tree-line"><span class="muted">│       └──</span> <span class="folder"><i class="fas fa-folder icon-folder"></i>email/</span> <span class="comment"># 📧 Email Module</span></div>
+    <div class="tree-line"><span class="muted">│           ├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>EmailManager.ts</span></div>
+    <div class="tree-line"><span class="muted">│           └──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>ImapProvider.ts</span></div>
+
+    <div class="tree-line"><span class="muted">├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>global-setup.ts</span></div>
+    <div class="tree-line"><span class="muted">├──</span> <span class="file"><i class="fas fa-file-code icon-ts"></i>playwright.config.ts</span></div>
+    <div class="tree-line"><span class="muted">└──</span> <span class="file"><i class="fas fa-file-code icon-json"></i>package.json</span></div>
+</div>
+
+</body>
+</html>

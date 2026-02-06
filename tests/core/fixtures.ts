@@ -1,15 +1,19 @@
 import { test as base, Page, BrowserContext } from '@playwright/test';
-import { AuthManager, UserRole } from './AuthManager';
-import { BrowserManager } from './BrowserManager';
-import { createTestLogger, logger as defaultLogger } from '../utils/logger.util';
-import { PerformanceTracker } from '../utils/performance.util';
+import { AuthManager, UserRole } from '@core/AuthManager';
+import { BrowserManager } from '@core/BrowserManager';
+import { createTestLogger } from '@utils/logger.util';
+import { PerformanceTracker } from '@utils/performance.util';
 import { Logger } from 'winston';
-import * as path from 'path';
-import * as fs from 'fs';
+
+import { AccessibilityAnalyzer } from '@utils/Accessibility.util';
+import { NetworkManager } from '@utils/NetworkManager';
+import { ApiTestGenerator } from '../utils/generators/ApiTestGenerator';
 
 type MyFixtures = {
   customLogger: Logger;
   performanceTracker: PerformanceTracker;
+  accessibility: AccessibilityAnalyzer;
+  network: NetworkManager;
   auth: {
     loginAs: (role: UserRole) => Promise<Page>;
     getCreds: (role: UserRole) => { username: string, password: string };
@@ -17,29 +21,46 @@ type MyFixtures = {
 };
 
 export const test = base.extend<MyFixtures>({
-  customLogger: async ({}, use, testInfo) => {
-    // Extract filename from path (e.g. "path/to/spec.ts" -> "spec")
+  customLogger: async ({ }, use, testInfo) => {
     const fileName = testInfo.file.split(/[\\\/]/).pop()?.split('.')[0] || 'unknown_spec';
-    
-    // Pass filename to logger factory if that's the desired strategy 
-    // OR create a logger that writes to a file named after the spec.
     const logger = createTestLogger(testInfo.title, fileName);
-    
     logger.info(`Test Started: ${testInfo.title} [${testInfo.file}]`);
     await use(logger);
     logger.info(`Test Finished: ${testInfo.status}`);
-    logger.close(); 
+    logger.close();
   },
 
-  performanceTracker: async ({}, use, testInfo) => {
-    // Create performance tracker for this test
+  performanceTracker: async ({ }, use, testInfo) => {
     const tracker = new PerformanceTracker(testInfo.title);
-    
     await use(tracker);
-    
-    // Stop tracking and generate report
     tracker.stop();
   },
+
+  accessibility: async ({ page, customLogger }, use, testInfo) => {
+    const analyzer = new AccessibilityAnalyzer(page, testInfo);
+    await use(analyzer);
+  },
+
+  network: [async ({ page }, use, testInfo) => {
+    const networkManager = new NetworkManager(page);
+    await networkManager.startCapturing();
+
+    await use(networkManager);
+
+    // After Test: Generate API Tests
+    const captured = networkManager.getCapturedRequests();
+    if (captured.length > 0) {
+      console.log(`[AutoApi] Captured ${captured.length} requests for ${testInfo.title}`);
+
+      // Dynamic Generation
+      const generator = new ApiTestGenerator(captured, testInfo.file);
+      const generatedFile = await generator.generate();
+
+      if (generatedFile) {
+        testInfo.annotations.push({ type: 'generated_api_test', description: generatedFile });
+      }
+    }
+  }, { auto: true }],
 
   auth: async ({ browser, customLogger }, use) => {
     const contexts: BrowserContext[] = [];
@@ -49,10 +70,7 @@ export const test = base.extend<MyFixtures>({
         const context = await BrowserManager.createContext(browser);
         contexts.push(context);
         const page = await BrowserManager.createPage(context);
-        
-        // Attach logger to page for BasePage to consume
         (page as any).logger = customLogger;
-        
         customLogger.info(`Logging in as ${role}`);
         await AuthManager.loginAs(page, role);
         return page;

@@ -2,7 +2,6 @@ import { test, expect } from '../../core/fixtures';
 import { Page } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 import { UserAuditDB } from '../../utils/UserAuditDB';
-import { Env } from '../../../config/env.util';
 
 test.describe('Logout Functionality Suite', () => {
 
@@ -125,7 +124,7 @@ test.describe('Logout Functionality Suite', () => {
 
             // Assuming internal navigation method or direct URL
             // Since we removed 'page' usage, we use the POM
-            await authedPage.goto(Env.BASE_URL + '/profile/account-info'); // This is still 'code'. 
+            await authedPage.goto((process.env.BASE_URL || 'https://konaai-dit.mykonaai.com') + '/profile/account-info'); // This is still 'code'. 
             // Ideally: lp.navigateToProfile(); But adding method for every URL is tedious. 
             // User instruction is "remove all logic". 
             await lp.verifyLogoutButtonVisible();

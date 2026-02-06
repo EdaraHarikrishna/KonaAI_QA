@@ -1,0 +1,96 @@
+{
+  "New Playwright Test": {
+    "prefix": "pwtest",
+    "body": [
+      "test('${1:test description}', async ({ page }) => {",
+      "  ${0:// Test implementation}",
+      "});"
+    ],
+    "description": "Create a new Playwright test"
+  },
+  "New Test with Custom Fixtures": {
+    "prefix": "pwtestfix",
+    "body": [
+      "test('${1:test description}', async ({ page, ${2:customLogger} }) => {",
+      "  ${0:// Test implementation}",
+      "});"
+    ],
+    "description": "Create a test with custom fixtures"
+  },
+  "Test Describe Block": {
+    "prefix": "pwdescribe",
+    "body": [
+      "test.describe('${1:Feature Name}', () => {",
+      "  test.beforeEach(async ({ page }) => {",
+      "    ${2:// Setup}",
+      "  });",
+      "",
+      "  test('${3:test case}', async ({ page }) => {",
+      "    ${0:// Test implementation}",
+      "  });",
+      "});"
+    ],
+    "description": "Create a test suite with beforeEach"
+  },
+  "Page Object Class": {
+    "prefix": "pwpage",
+    "body": [
+      "import { Page } from '@playwright/test';",
+      "import { BasePage } from '@core/BasePage';",
+      "",
+      "export class ${1:PageName}Page extends BasePage {",
+      "  constructor(page: Page) {",
+      "    super(page);",
+      "    this.loadLocators('${2:fileName}.yml');",
+      "  }",
+      "",
+      "  async ${3:methodName}() {",
+      "    ${0:// Implementation}",
+      "  }",
+      "}"
+    ],
+    "description": "Create a new Page Object"
+  },
+  "Self-Healing Action": {
+    "prefix": "pwheal",
+    "body": [
+      "await this.actions.${1|click,fill,waitForVisible|}(this.locators.${2:path}, '${3:description}');"
+    ],
+    "description": "Add a self-healing action"
+  },
+  "Visual Regression Check": {
+    "prefix": "pwvisual",
+    "body": [
+      "await this.actions.verifyVisual('${1:snapshot-name}.png'${2:, this.locators.element});"
+    ],
+    "description": "Add visual regression check"
+  },
+  "Accessibility Check": {
+    "prefix": "pwa11y",
+    "body": [
+      "const result = await accessibility.checkAccessibility(['wcag2${1|a,aa,aaa}']);",
+      "expect(result.passed).toBeTruthy();"
+    ],
+    "description": "Add accessibility check"
+  },
+  "Network Mock": {
+    "prefix": "pwmock",
+    "body": [
+      "await network.mockResponse('${1:**/api/endpoint}', {",
+      "  ${2:data: 'mocked'}",
+      "});"
+    ],
+    "description": "Mock network response"
+  },
+  "Test with Tags": {
+    "prefix": "pwtag",
+    "body": [
+      "test.describe(Tags.${1|SMOKE,REGRESSION,CRITICAL|}, () => {",
+      "  test('${2:test name}', async ({ page }) => {",
+      "    ${0:// Test implementation}",
+      "  });",
+      "});"
+    ],
+    "description": "Create tagged test"
+  }
+}

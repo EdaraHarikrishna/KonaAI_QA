@@ -7,7 +7,7 @@ buttons:
   logout: //button[@id='sidebar-logout-btn']
 messages:
   error: //div[@id='login-error-message']
-  inlineError: //span[contains(@class, 'invalid-feedback')]
+  inlineError: //div[@id='login-error-message']
 ula:
   modal: //div[@id='ula-modal']
   content: //div[@id='ula-content']

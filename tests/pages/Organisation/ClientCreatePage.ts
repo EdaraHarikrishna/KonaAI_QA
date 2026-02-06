@@ -37,7 +37,7 @@ export class ClientCreatePage extends BasePage {
         if (data.region) {
             await this.page.locator(this.locators.form.region).selectOption(data.region).catch(() => {
                 // Fallback if not select
-                this.actions.fill(this.locators.form.region, data.region, 'Region');
+                void this.actions.fill(this.locators.form.region, data.region, 'Region');
             });
         }
         if (data.contactEmail) {

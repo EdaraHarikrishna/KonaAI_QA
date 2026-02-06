@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../../core/fixtures';
 import { SSOPage } from '../../pages/SSOPage';
 import * as ssoData from '../../data/ssoConfig.json';
 

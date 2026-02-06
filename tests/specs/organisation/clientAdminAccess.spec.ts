@@ -18,21 +18,21 @@ test.describe('Client Admin Role Access Verifications', () => {
     test('TC-02: Verify Client Admin can view Client Summary details', async ({ page }) => {
         await page.goto('/summary/client-details');
         await expect(page.locator('text=Client Details')).toBeVisible();
-        await expect(page.locator('button:has-text("Add")')).not.toBeVisible();
-        await expect(page.locator('button:has-text("Edit")')).not.toBeVisible();
+        await expect(page.locator('button:has-text("Add")')).toBeHidden();
+        await expect(page.locator('button:has-text("Edit")')).toBeHidden();
     });
 
     test('TC-03: Verify Client Admin can view Billing Summary', async ({ page }) => {
         await page.goto('/summary/billing');
         await expect(page.locator('text=Billing')).toBeVisible();
-        await expect(page.locator('button:has-text("Add")')).not.toBeVisible();
-        await expect(page.locator('button:has-text("Edit")')).not.toBeVisible();
+        await expect(page.locator('button:has-text("Add")')).toBeHidden();
+        await expect(page.locator('button:has-text("Edit")')).toBeHidden();
     });
 
     test('TC-04: Verify Client Admin can view License Summary', async ({ page }) => {
         await page.goto('/summary/license');
         await expect(page.locator('text=License')).toBeVisible();
-        await expect(page.locator('button:has-text("Add")')).not.toBeVisible();
+        await expect(page.locator('button:has-text("Add")')).toBeHidden();
     });
 
     test('TC-05: Verify Client Admin can view and add Questionnaire Templates', async ({ page }) => {
@@ -71,8 +71,8 @@ test.describe('Client Admin Role Access Verifications', () => {
 
     test('TC-10: Verify Client Admin cannot edit or delete Question Bank entries', async ({ page }) => {
         await page.goto('/questionnaire-builder/question-bank');
-        await expect(page.locator('button[aria-label="Edit"]')).not.toBeVisible();
-        await expect(page.locator('button[aria-label="Delete"]')).not.toBeVisible();
+        await expect(page.locator('button[aria-label="Edit"]')).toBeHidden();
+        await expect(page.locator('button[aria-label="Delete"]')).toBeHidden();
     });
 
     test('TC-11: Verify Client Admin can view and add Insight Templates', async ({ page }) => {
@@ -91,7 +91,7 @@ test.describe('Client Admin Role Access Verifications', () => {
         const response = await page.goto('/onboarding');
         expect(response?.status()).toBe(403); // Or check for redirect/error message
         // Or check navigation menu
-        await expect(page.locator('nav').getByText('Client Onboarding')).not.toBeVisible();
+        await expect(page.locator('nav').getByText('Client Onboarding')).toBeHidden();
     });
 
     test('TC-14: Verify Client Admin can view, add, and edit Projects', async ({ page }) => {
@@ -113,11 +113,11 @@ test.describe('Client Admin Role Access Verifications', () => {
     test('TC-16: Verify Client Admin can view Projects Summary page', async ({ page }) => {
         await page.goto('/summary/projects');
         await expect(page.locator('text=Projects Summary')).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Add' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Add' })).toBeHidden();
     });
 
     test('TC-17: Verify Client Admin cannot access Data Processing Flow dashboard', async ({ page }) => {
-        await expect(page.locator('nav').getByText('Data Processing Flow')).not.toBeVisible();
+        await expect(page.locator('nav').getByText('Data Processing Flow')).toBeHidden();
     });
 
     test('TC-18: Verify Client Admin can view and add Algorithm Reset', async ({ page }) => {
@@ -139,7 +139,7 @@ test.describe('Client Admin Role Access Verifications', () => {
     });
 
     test('TC-21: Verify Client Admin cannot access Publish Workflow', async ({ page }) => {
-        await expect(page.locator('nav').getByText('Publish Workflow')).not.toBeVisible();
+        await expect(page.locator('nav').getByText('Publish Workflow')).toBeHidden();
     });
 
     test('TC-22: Verify Client Admin can manage Scenarios except delete', async ({ page }) => {
@@ -153,19 +153,19 @@ test.describe('Client Admin Role Access Verifications', () => {
     test('TC-23: Verify Client Admin can view Insights Overview', async ({ page }) => {
         await page.goto('/insights/overview');
         await expect(page.locator('text=Overview')).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Edit' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Edit' })).toBeHidden();
     });
 
     test('TC-24: Verify Client Admin can view Insights Visualisation', async ({ page }) => {
         await page.goto('/insights/visualisation');
         await expect(page.locator('canvas')).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Edit' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Edit' })).toBeHidden();
     });
 
     test('TC-25: Verify Client Admin can view Entity, Transaction, and Similar Transaction views', async ({ page }) => {
         await page.goto('/insights/entity-view');
         await expect(page.locator('text=Entity')).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Edit' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Edit' })).toBeHidden();
     });
 
     test('TC-26: Verify Client Admin can view and add My Alerts', async ({ page }) => {
@@ -233,12 +233,12 @@ test.describe('Client Admin Role Access Verifications', () => {
 
     test('TC-36: Verify "View All" notifications are view-only', async ({ page }) => {
         await page.goto('/notifications/view-all');
-        await expect(page.getByRole('button', { name: 'Delete' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Delete' })).toBeHidden();
     });
 
     test('TC-37: Verify "Mentions" notifications are view-only', async ({ page }) => {
         await page.goto('/notifications/mentions');
-        await expect(page.getByRole('button', { name: 'Delete' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Delete' })).toBeHidden();
     });
 
     test('TC-38: Verify "Documentation" is Add-only (no view)', async ({ page }) => {
@@ -253,14 +253,14 @@ test.describe('Client Admin Role Access Verifications', () => {
     test('TC-39: Verify "Tutorials" is view-only', async ({ page }) => {
         await page.goto('/help/tutorials');
         await expect(page.locator('.tutorial-item')).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Add' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Add' })).toBeHidden();
     });
 
     test('TC-40: Verify "Account info" view and edit access', async ({ page }) => {
         await page.goto('/profile/account-info');
         await expect(page.locator('input[name="name"]')).toBeEditable();
         await expect(page.getByRole('button', { name: 'Save' })).toBeEnabled();
-        await expect(page.getByRole('button', { name: 'Delete Account' })).not.toBeVisible();
+        await expect(page.getByRole('button', { name: 'Delete Account' })).toBeHidden();
     });
 
 });

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1200px;
+            height: 627px; /* LinkedIn Recommended Aspect Ratio */
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Abstract Background Shapes */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        .c1 { width: 600px; height: 600px; background: #3b82f6; top: -200px; right: -200px; }
+        .c2 { width: 400px; height: 400px; background: #8b5cf6; bottom: -100px; left: -100px; }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 80px;
+            margin: 0;
+            line-height: 1.1;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-top: 10px;
+            margin-bottom: 50px;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .features {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .f-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .f-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .heal { color: #4ade80; }
+        .rbac { color: #f472b6; }
+        .yaml { color: #fbbf24; }
+
+    </style>
+</head>
+<body>
+
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+
+    <div class="container" id="capture-area">
+        <h1>Next-Gen<br>Automation</h1>
+        <h2>Self-Healing • Scalable • Intelligent</h2>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-first-aid feature-icon heal"></i>
+                <span class="f-title">Self-Healing</span>
+                <span class="f-desc">Auto-fixes broken locators at runtime using generic heuristics.</span>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-user-shield feature-icon rbac"></i>
+                <span class="f-title">RBAC Core</span>
+                <span class="f-desc">Built-in security testing for complex role hierarchies.</span>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-file-code feature-icon yaml"></i>
+                <span class="f-title">YAML Driven</span>
+                <span class="f-desc">Decoupled locators for zero-code maintenance.</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

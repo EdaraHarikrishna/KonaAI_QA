@@ -1,8 +1,9 @@
-import { test, expect } from '../../core/fixtures';
-import { ExcelUtil, PermissionRecord } from '../../utils/ExcelUtil';
-import { DbUtil } from '../../utils/DbUtil';
+import { test, expect } from '@fixtures';
+import { ExcelUtil, PermissionRecord } from '@utils/ExcelUtil';
+import { DbUtil } from '@utils/DbUtil';
 import * as path from 'path';
 import * as XLSX from 'xlsx';
+import * as sql from 'mssql';
 
 test.describe.serial('Full Role & Permission Audit Suite', () => {
 
@@ -10,7 +11,7 @@ test.describe.serial('Full Role & Permission Audit Suite', () => {
     const dumpPath = path.resolve(__dirname, '../../fixtures/data/DB_Permissions_By_Role.xlsx');
     const reportPath = path.resolve(__dirname, '../../fixtures/data/Unmatched_Permissions_Report.xlsx');
 
-    let pool: any;
+    let pool: sql.ConnectionPool | undefined;
     let excelPermissions: PermissionRecord[] = [];
 
     test.beforeAll(async () => {
@@ -55,6 +56,7 @@ test.describe.serial('Full Role & Permission Audit Suite', () => {
         const records = await DbUtil.executeQuery(query, undefined, pool);
 
         // Group by Role
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const groupedByRole = records.reduce((acc, record) => {
             if (!acc[record.RoleName]) acc[record.RoleName] = [];
             acc[record.RoleName].push(record);
@@ -66,7 +68,7 @@ test.describe.serial('Full Role & Permission Audit Suite', () => {
             const roleRecords = groupedByRole[roleName];
             const ws = XLSX.utils.json_to_sheet(roleRecords);
             // safe sheet name
-            const safeSheetName = roleName.substring(0, 30).replace(/[:\\\/?*\[\]]/g, "");
+            const safeSheetName = roleName.substring(0, 30).replace(/[:\\/?*[\]]/g, "");
             XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
         }
 
@@ -83,6 +85,7 @@ test.describe.serial('Full Role & Permission Audit Suite', () => {
         }, {} as { [role: string]: PermissionRecord[] });
 
         const roles = Object.keys(roleGroups);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const unmatchedByRole: { [role: string]: any[] } = {};
         let totalMismatches = 0;
 
@@ -101,11 +104,13 @@ test.describe.serial('Full Role & Permission Audit Suite', () => {
                 WHERE RT.Name = '${role}'
             `;
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             let dbRecords: any[] = [];
             try { dbRecords = await DbUtil.executeQuery(query, undefined, pool); }
             catch (e) { console.error(`Error fetching role ${role}`, e); continue; }
 
             const expectedRecords = roleGroups[role];
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const roleMismatches: any[] = [];
 
             for (const expected of expectedRecords) {

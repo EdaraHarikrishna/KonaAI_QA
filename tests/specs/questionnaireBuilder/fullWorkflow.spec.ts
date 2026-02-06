@@ -33,7 +33,7 @@ test.describe('End-to-End Questionnaire Workflow: Data Seeding', () => {
     test('Create 25 Questions, 5 Sections, 1 Questionnaire', async () => {
 
         // 1. Create All Questions in Question Bank
-        await test.step('Step 1: Create 25 Questions in Bank', async () => {
+        await test.step('1: Create 25 Questions in Bank', async () => {
             await bankPage.navigateToQuestionBank();
 
             for (const section of sectionsData) {
@@ -48,7 +48,7 @@ test.describe('End-to-End Questionnaire Workflow: Data Seeding', () => {
         });
 
         // 2. Create Sections with Mapped Questions
-        await test.step('Step 2: Create 5 Sections with Mapped Questions', async () => {
+        await test.step('2: Create 5 Sections with Mapped Questions', async () => {
             await sectionPage.navigateToSections();
 
             for (const section of sectionsData) {
@@ -62,7 +62,7 @@ test.describe('End-to-End Questionnaire Workflow: Data Seeding', () => {
         });
 
         // 3. Create Questionnaire with Mapped Sections
-        await test.step('Step 3: Create Questionnaire with 5 Sections', async () => {
+        await test.step('3: Create Questionnaire with 5 Sections', async () => {
             await qbPage.navigateToBuilder();
             await qbPage.clickCreateQuestionnaire();
             await qbPage.enterQuestionnaireName(questionnaireName);

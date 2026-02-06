@@ -8,6 +8,7 @@ export class YamlUtil {
    * Loads a YAML file from the tests/locators directory
    * @param relativePath Relative path from locators folder (e.g. 'projectManagement/summary.yml')
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public static loadLocatorFile(relativePath: string): any {
     return this.loadYamlFile(path.join('tests', 'locators', relativePath));
   }
@@ -16,6 +17,7 @@ export class YamlUtil {
    * Loads a YAML file from any relative path in the project
    * @param relativePath Relative path from root (e.g. 'tests/data/queries.yml')
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public static loadYamlFile(relativePath: string): any {
     try {
       const filePath = path.join(process.cwd(), relativePath);

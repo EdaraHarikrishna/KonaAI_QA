@@ -57,8 +57,8 @@ test.describe('Project Summary Feature', () => {
     });
 
     test('TC 2: Verify Project ID is displayed', async () => {
-      const id = await page.locator(summaryPage.locatorsPublic.details.projectId).innerText();
-      expect(id).toBeTruthy();
+      const id = page.locator(summaryPage.locatorsPublic.details.projectId);
+      await expect(id).toHaveText(/.+/); // Match any non-empty text
       projectId = id; // Save for DB tests
     });
 
@@ -74,8 +74,8 @@ test.describe('Project Summary Feature', () => {
       // Assuming Owner defaults to Creator (Instance Admin / Client Admin name) or set in form?
       // Form didn't have Owner field in fillCompleteProjectForm, backend sets it.
       // We verify it's not empty.
-      const owner = await page.locator(summaryPage.locatorsPublic.details.owner).innerText();
-      expect(owner).toBeTruthy();
+      const owner = page.locator(summaryPage.locatorsPublic.details.owner);
+      await expect(owner).toHaveText(/.+/); // Match any non-empty text
     });
 
     test('TC 6: Verify Audit Responsibility is displayed', async () => {
@@ -112,13 +112,13 @@ test.describe('Project Summary Feature', () => {
     });
 
     test('TC 14: Verify Created By is displayed', async () => {
-      const val = await page.locator(summaryPage.locatorsPublic.details.createdBy).innerText();
-      expect(val).toBeTruthy();
+      const val = page.locator(summaryPage.locatorsPublic.details.createdBy);
+      await expect(val).toHaveText(/.+/); // Match any non-empty text
     });
 
     test('TC 15: Verify Created Date is displayed', async () => {
-      const val = await page.locator(summaryPage.locatorsPublic.details.createdDate).innerText();
-      expect(val).toBeTruthy();
+      const val = page.locator(summaryPage.locatorsPublic.details.createdDate);
+      await expect(val).toHaveText(/.+/); // Match any non-empty text
     });
 
     test('TC 20: Verify Edit Button is visible for Admin', async () => {

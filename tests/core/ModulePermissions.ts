@@ -96,25 +96,30 @@ export const roleHierarchy = {
 /**
  * Check if a role has access to a module
  */
-export function hasModuleAccess(module: string, role: string): boolean {
+export function hasModuleAccess(module: string, role: string, strict: boolean = false): boolean {
   const permissions = modulePermissions[module];
 
   if (!permissions) {
+    // If strict is true, missing permissions means access denied.
+    // Otherwise, we might default to safe fallback (false).
     console.warn(`No permissions defined for module: ${module}`);
     return false;
   }
 
-  // Check if role is explicitly allowed
-  if (permissions.allowedRoles.includes(role)) {
-    return true;
-  }
-
-  // Check if role is explicitly denied
+  // Check strict explicit denial first
   if (permissions.deniedRoles && permissions.deniedRoles.includes(role)) {
     return false;
   }
 
-  // Default deny
+  // Check explicit allowance
+  if (permissions.allowedRoles.includes(role)) {
+    return true;
+  }
+
+  // If strict mode is ON, and not explicitly allowed -> Deny
+  if (strict) return false;
+
+  // Fallback: If not explicitly denied/allowed, consult hierarchy (Future implementation or default deny)
   return false;
 }
 

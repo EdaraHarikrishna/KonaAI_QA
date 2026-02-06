@@ -10,7 +10,7 @@ test.describe('E2E: Admin Creates, Manager Approves', () => {
         // Add test ID as annotation
         test.info().annotations.push({ type: 'test_id', description: 'TS_002' });
 
-        let projectName = `Project-${Date.now()}`;
+        const projectName = `Project-${Date.now()}`;
 
         await test.step('InstanceAdmin creates project', async () => {
             const adminPage = await auth.loginAs('InstanceAdmin');

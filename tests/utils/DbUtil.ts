@@ -5,10 +5,10 @@ export class DbUtil {
     private static logger = createTestLogger('DbUtil');
 
     private static config = {
-        user: 'harikrishna.edara@Covasant.com',
-        password: 'Hari050598@',
-        server: '20.193.137.242',
-        database: 'KonaAI2.O',
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        server: process.env.DB_SERVER,
+        database: process.env.DB_DATABASE,
         options: {
             encrypt: true,
             trustServerCertificate: true // Change to false for production
@@ -18,6 +18,7 @@ export class DbUtil {
     /**
      * Creates a connection pool.
      */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async connect(dbConfig?: any): Promise<sql.ConnectionPool> {
         const connectionConfig = dbConfig ? { ...this.config, ...dbConfig } : this.config;
         this.logger.info(`----------------------------------------------------------------`);
@@ -43,6 +44,7 @@ export class DbUtil {
      * @param dbConfig config to create new pool (optional)
      * @param pool existing pool (optional)
      */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async executeQuery(query: string, dbConfig?: any, pool?: sql.ConnectionPool): Promise<any[]> {
         let localPool = false;
         try {

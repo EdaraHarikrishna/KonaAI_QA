@@ -178,8 +178,8 @@ test.describe('Client List & Grid Verification (58 TCs)', () => {
     });
 
     test('TC 29: Verify Last Updated / Last Sync Date displays from DB correctly', async () => {
-        const date = await page.locator(clientPage.locatorsPublic.grid.columns.lastUpdated).first().innerText();
-        expect(date).not.toBe('');
+        const date = page.locator(clientPage.locatorsPublic.grid.columns.lastUpdated).first();
+        await expect(date).not.toHaveText('');
     });
 
     // --- Styling (TC 30-36) ---

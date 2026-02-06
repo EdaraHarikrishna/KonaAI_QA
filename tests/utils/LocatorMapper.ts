@@ -112,6 +112,7 @@ export class LocatorMapper {
      * Recursively finds the dot-notation key for a given value in a YAML object
      * Handles null/undefined values for missing locators
      */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static findKeyByValue(obj: any, value: string | null, parentKey = ''): string | null {
         for (const key in obj) {
             const fullKey = parentKey ? `${parentKey}.${key}` : key;

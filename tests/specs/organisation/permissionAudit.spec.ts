@@ -113,6 +113,7 @@ test.describe('Role Permission Audit (Excel vs DB)', () => {
                         if (dbAccess !== excelBool) {
                             allMismatches.push({
                                 role,
+                                Date,
                                 screen: expected.screen,
                                 action: actionName,
                                 expected: excelBool,

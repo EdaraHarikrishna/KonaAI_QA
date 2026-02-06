@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KonaAi2.0 Framework | Flow & Roadmap</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#6366f1',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#4338ca',
+                lineColor: '#cbd5e1',
+                secondaryColor: '#f472b6',
+                tertiaryColor: '#fffbeb'
+            }
+        });
+    </script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --surface: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-top: 25px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .mermaid-container {
+            background: rgba(255,255,255,0.02);
+            padding: 40px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .phase-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .tag-completed { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .tag-progress { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+        .tag-future { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            color: #e2e8f0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Automated Quality Assurance Framework</h1>
+            <p>Architecture • Self-Healing Flow • Strategic Roadmap</p>
+        </header>
+
+        <!-- VISUAL FLOW SECTION -->
+        <section>
+            <h2>🔄 The Self-Healing Workflow</h2>
+            <p>A visual representation of how a single test executes, handles errors, and autonomously repairs itself.</p>
+            
+            <div class="mermaid-container">
+                <div class="mermaid">
+%%{init: {'theme': 'dark'}}%%
+graph TD
+    start([Start Test Run]) --> config(Load Playwright Config)
+    config --> global{Global Setup}
+    global -->|Inject Env | verify[Specs Execution]
+
+    subgraph "Core Engine"
+        verify -->|Call Method| page[Page Object]
+        page -->|Load Data| yaml[(YAML Locators)]
+        page -->|Delegate| wrapper[Actions Wrapper]
+        
+        wrapper -->|Execute| action[Playwright Action]
+        
+        action -->|Success| pass([Pass / Next Step])
+        action -->|Fail| heal{Self-Healing Triggered?}
+    end
+
+    subgraph "Healing Intelligence"
+        heal -- Yes --> capture[📸 Capture Snapshot]
+        capture --> analyze[🧠 Heuristics Analysis]
+        analyze -->|Scan DOM| logic{Candidate Found?}
+        
+        logic -- Yes --> update[📝 Update YAML File]
+        update --> retry[🔁 Retry Action]
+        retry --> action
+        
+        logic -- No --> fail([❌ Fail Test])
+    end
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Key Flow Components</h3>
+                <ul>
+                    <li><strong>Page Objects</strong>: The "Brain". They never contain hardcoded selectors, only logic.</li>
+                    <li><strong>Action Wrapper</strong>: The "Guard". It intercepts every click/type to catch errors before they crash the test.</li>
+                    <li><strong>Heuristics Engine</strong>: The "Doctor". Uses attributes, text matching, and relative positioning to find elements when ID changes.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ROADMAP SECTION -->
+        <section>
+            <h2>🗺️ Strategic Roadmap (2026)</h2>
+            <p>The evolution from a robust automation tool to a full-scale Enterprise Quality Platform.</p>
+
+            <div class="roadmap-grid">
+                
+                <!-- PHASE 1 -->
+                <div class="card">
+                    <span class="phase-tag tag-completed">Phase 1: Foundation (Current)</span>
+                    <h3>Core Stabilization</h3>
+                    <ul>
+                        <li>✅ <strong>Self-Healing Engine</strong>: Autonomous selector repair.</li>
+                        <li>✅ <strong>Role-Based Access</strong>: Unified <code>AuthManager</code>.</li>
+                        <li>✅ <strong>Database Direct</strong>: SQL validation for data integrity.</li>
+                        <li>🔄 <strong>Flakiness Audit</strong>: Identify unstable UI areas via reports.</li>
+                    </ul>
+                </div>
+
+                <!-- PHASE 2 -->
+                <div class="card">
+                    <span class="phase-tag tag-progress">Phase 2: Intelligence (Q2 2026)</span>
+                    <h3>Hybrid & Visual</h3>
+                    <ul>
+                        <li>🚧 <strong>API Pre-Seeding</strong>: Inject test data via API (40% faster).</li>
+                        <li>🚧 <strong>Visual Regression</strong>: Pixel-perfect layout testing.</li>
+                        <li>🚀 <strong>Dynamic Data</strong>: Faker.js integration for unique datasets.</li>
+                    </ul>
+                </div>
+
+                <!-- PHASE 3 -->
+                <div class="card">
+                    <span class="phase-tag tag-future">Phase 3: Scale (Q3 2026)</span>
+                    <h3>DevOps Integration</h3>
+                    <ul>
+                        <li>🐳 <strong>Dockerization</strong>: Standardized container for CI/CD.</li>
+                        <li>⚡ <strong>Sharding</strong>: Parallel execution across multiple nodes.</li>
+                        <li>📢 <strong>Slack Alerts</strong>: Real-time reporting bots.</li>
+                    </ul>
+                </div>
+
+                <!-- PHASE 4 -->
+                <div class="card">
+                    <span class="phase-tag tag-future">Phase 4: Future Tech (2027)</span>
+                    <h3>AI & Performance</h3>
+                    <ul>
+                        <li>🤖 <strong>LLM Healing</strong>: AI Vision model for complex element finding.</li>
+                        <li>📈 <strong>Load Testing</strong>: Reusing functional scripts for performance (K6).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p style="text-align: center; margin-top: 60px; font-size: 0.8rem; opacity: 0.5;">
+                Generated by Antigravity Agent • KonaAi2.0 Automation Framework
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
